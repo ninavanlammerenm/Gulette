@@ -5,7 +5,7 @@
 // aangepast worden: bijles.js zet die wijziging door zonder voortgang te verliezen.
 // ══════════════════════════════════════════════════════
 // Items die uit een bijles zijn gehaald — ids nooit hergebruiken
-const BIJLES_RETIRED=['bl4_w16','bl12_w37'];
+const BIJLES_RETIRED=['bl4_w16','bl12_w37','bl14_w18','bl14_w26'];
 const BIJLES_PRESET=[
 {
   id:'bl1',
@@ -1081,7 +1081,7 @@ Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
     {id:'bl14_w13', section:'Nodig hebben', hz:'بیمار', tr:'bimar', nl:'Ziek'},
     {id:'bl14_w14', section:'Nodig hebben', hz:'تب دارم', tr:'tab darum', nl:'Ik heb koorts'},
     {id:'bl14_w15', section:'Nodig hebben', hz:'تشکر زیاد', tr:'tashakkur-e ziad', nl:'Veel dank'},
-    {id:'bl14_w16', section:'Om hulp vragen', hz:'من فوری به آب آشامیدنی ضرورت دارم', tr:'ma fawri ba aab-e aashamidani zaroorat darum', nl:'Ik heb dringend drinkwater nodig'},
+    {id:'bl14_w16', section:'Om hulp vragen', hz:'من فوری به … ضرورت دارم', tr:'ma fawri ba … zaroorat darum', nl:'Ik heb dringend … nodig', note:'Vul in: aab (water), dawa (medicijn), daktor (dokter), kumak (hulp), ghaza (eten)'},
     {id:'bl14_w17', section:'Om hulp vragen', hz:'لطفاً به من کمک کنید، این قضیه فوری استه!', tr:'lotfan ba ma kumak kuned, in qaziya fawri asta!', nl:'Help me alstublieft, het is dringend!'},
     {id:'bl14_w18', section:'Om hulp vragen', hz:'من به داکتر و دوا فوری ضرورت دارم', tr:'ma ba daktor wa dawa fawri zaroorat darum', nl:'Ik heb dringend een dokter en medicijnen nodig'},
     {id:'bl14_w19', section:'Om hulp vragen', hz:'ببخشید، چارجر موبایل دارید؟', tr:'bebakhshed, charger-e mobile dared?', nl:'Pardon, heeft u een telefoonoplader?'},
