@@ -615,8 +615,8 @@ function rType(ex,body){
   let checking=false;
 
   body.innerHTML=`
-    <div class="type-pill">⌨️ Actief ophalen</div>
-    <p style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:16px">Typ het Afghaanse woord voor:</p>
+    <div class="type-pill">⌨️ ${ex.title||'Actief ophalen'}</div>
+    <p style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:16px">${ex.hintBase?`Basiswoord: <b>${ex.hintBase}</b>`:'Typ het Afghaanse woord voor:'}</p>
     <div class="hz-card hz-card-compact">
       <span class="hz-nl" style="font-size:20px;font-weight:900;color:var(--ink);margin-bottom:4px">${w.nl}${tagBadgeHTML(wordTag(w))}</span>
       <span class="hz-dutch">${w.tr||''}</span>
@@ -673,7 +673,8 @@ function rType(ex,body){
     if(!val){ inp.focus(); return; }
     checking=true;
 
-    const _nm=CL&&CL._bjRoman?normRm:normAr;
+    const _nm0=CL&&CL._bjRoman?normRm:normAr;
+    const _nm=ex.loose?(x=>_nm0(x).replace(/[\s\-]+/g,'')):_nm0;
     const _exact=_nm(val)===_nm(correct);
     // Bijles: één letter verschil = bijna goed (telt goed, met spelhint)
     const _near=!_exact&&!retryMode&&CL&&CL._bjHz&&typeof bjNearMiss==='function'&&bjNearMiss(_nm(val),_nm(correct));
@@ -1088,7 +1089,8 @@ function startDailyReview(){
   const allEntries=Object.entries(S.vocab);
   const due=allEntries.filter(([,v])=>isDue(v));
   const bjDueN=bjInDaily()?Object.entries(S.bvocab||{}).filter(([hz,v])=>bjDailyOk(hz,v)).length:0;
-  if(due.length===0&&bjDueN===0){showToast('Geen reviews nu! Kom later terug.');return;}
+  const starN=allEntries.filter(([,v])=>v.pinned).length;
+  if(due.length===0&&bjDueN===0&&!starN){showToast('Geen reviews nu! Kom later terug.');return;}
 
   const dueSlice=shuffle(due).slice(0,25);
   const dueHzSet=new Set(dueSlice.map(([hz])=>hz));
@@ -1099,7 +1101,10 @@ function startDailyReview(){
     ...shuffle(lowLvl).slice(0,5),
     ...shuffle(highLvl).slice(0,3)
   ];
-  const pool=shuffle([...dueSlice,...interleaved]);
+  // Belangrijke woorden (★ in de woordenlijst): altijd een paar mee, ongeacht niveau
+  const inPool=new Set([...dueSlice,...interleaved].map(([hz])=>hz));
+  const starred=shuffle(allEntries.filter(([hz,v])=>v.pinned&&!inPool.has(hz))).slice(0,6);
+  const pool=shuffle([...dueSlice,...interleaved,...starred]);
 
   const reviewWords=pool.map(([hz,v])=>({
     hz, nl:v.nl, tr:v.tr||'', masteryLevel:v.masteryLevel||1

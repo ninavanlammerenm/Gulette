@@ -5,7 +5,7 @@
 // aangepast worden: bijles.js zet die wijziging door zonder voortgang te verliezen.
 // ══════════════════════════════════════════════════════
 // Items die uit een bijles zijn gehaald — ids nooit hergebruiken
-const BIJLES_RETIRED=['bl4_w16','bl12_w37','bl14_w18','bl14_w26'];
+const BIJLES_RETIRED=['bl4_w16','bl12_w37','bl14_w18','bl14_w26','bl16_w0','bl16_w1','bl16_w2','bl16_w3','bl16_w4','bl16_w5','bl16_w6','bl16_w7','bl16_w8','bl16_w9','bl16_w10','bl16_w11','bl16_w12','bl16_w13','bl16_w16','bl16_w17'];
 const BIJLES_PRESET=[
 {
   id:'bl1',
@@ -1162,6 +1162,7 @@ Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
 -tar = meer (vergrotende trap): garm → garm-tar (warmer) · kalaan → kalaan-tar (groter)
 -tarin = meest (overtreffende trap): kalaan-tarin (grootst) · khosh-maza-tarin (lekkerst)
 Let op, onregelmatig: khub → behtar (beter) → behtarin (best)
+Losse -tar-woorden staan niet in de lijst: je oefent ze met de oefening Plak -tar of -tarin erachter, met bijvoeglijke naamwoorden die je al kent.
 
 Vergelijken: A az B …-tar asta = A is …-er dan B
 emrooz hawa az dirooz garm-tar asta = vandaag is het warmer dan gisteren

@@ -215,7 +215,8 @@ function renderBijles(){
   }
   const all=_bjLessonsOrdered();
   const due=_bjDueKeys(all).length, nw=Math.min(_bjNewPerSession(due),_bjNewCandidates(all).length);
-  const active=due||nw;
+  const starN=Object.values(_bjStore()).filter(v=>v&&v.star&&v.intro).length;
+  const active=due||nw||starN;
   const hero=total?`<div class="review-hero${active?'':' done'}" style="margin:0 0 14px" onclick="${active?'bjStartReview()':"showToast('Alles herhaald — kom later terug')"}">
       <div class="rh-deco">📝</div>
       <div class="rh-title">Bijles-herhaling</div>
@@ -278,9 +279,23 @@ function _bjItemRow(l,it,st){
         <div class="wc-nl">${_bjEsc(it.nl)}</div>
         ${it.note?`<div class="bj-item-note">${_bjEsc(it.note)}</div>`:''}
       </div>
+      <button class="wc-pin" title="Belangrijk: komt vaker terug" onclick="event.stopPropagation();bjToggleStar('${l.id}','${it.id}')">${v&&v.star?'★':'☆'}</button>
       <button class="spk-btn wc-spk" data-hz="${_bjEsc(it.hz)}" data-tr="${_bjEsc(it.tr)}" onclick="event.stopPropagation();speakHz(this.dataset.hz,this.dataset.tr)">🔊</button>
       <div class="m-pips">${masteryPips(m)}</div>
     </div>`;
+}
+function bjToggleStar(lid,iid){
+  const l=_bjFind(lid), it=l&&l.items.find(i=>i.id===iid), st=_bjStore(); if(!it||!st[it.hz]) return;
+  st[it.hz].star=!st[it.hz].star; save();
+  showToast(st[it.hz].star?'★ Belangrijk: komt vaker terug':'Niet meer gemarkeerd');
+  renderBijles();
+}
+// Belangrijke woorden: altijd een paar mee, ongeacht niveau (niet vaker dan eens per 2 uur)
+function _bjStarKeys(lessons,exclude,max){
+  const st=_bjStore(), now=Date.now(), ex=new Set(exclude);
+  const all=[...new Set(lessons.flatMap(l=>l.items.map(i=>i.hz)))].filter(hz=>st[hz]&&st[hz].star&&!ex.has(hz));
+  const rested=all.filter(hz=>!st[hz].seenAt||now-st[hz].seenAt>2*3600e3);
+  return shuffle(rested.length?rested:all).slice(0,max);
 }
 function _bjItemList(l,items,st){
   let lastSec=null;
@@ -523,7 +538,8 @@ function bjStartSession(hzList,title,opts){
   const words=keys.map(hz=>({key:hz,hz:show(hz),nl:st[hz].nl,tr:toRm[hz]?'':(st[hz].tr||''),masteryLevel:st[hz].masteryLevel||1,sent:hz.trim().split(/\s+/).length>=3,diff:_bjDiff(st[hz]),miss:st[hz].miss||{}}));
   const qs=(opts.questions||[]).map(_bjAnswerEx);
   if(!words.length&&!qs.length){showToast('Nog niets om te oefenen');return;}
-  const exs=[...(words.length?_bjBuildExercises(words,show,roman):[]),...qs];
+  const extra=opts.comp?_bjCompExercises(opts.comp,roman):[];
+  const exs=[...(words.length?_bjBuildExercises(words,show,roman):[]),...extra,...qs];
   if(!exs.length){showToast('Voeg minstens 4 woorden toe om te kunnen oefenen');return;}
   // 'Eerst gezien' = de eerste keer dat je het oefent (niet wanneer de les is toegevoegd)
   keys.forEach(hz=>{ if(!st[hz].intro) st[hz].firstSeen=new Date().toISOString(); st[hz].intro=true; });
@@ -552,15 +568,36 @@ function bjStartReview(lessonId){
   let keys=[...dueKeys,..._bjNewCandidates(lessons).slice(0,_bjNewPerSession(allDue.length))];
   // Werkwoorden die je verwart: hooguit één extra zin (die je een dag niet hebt gezien)
   keys=keys.concat(_bjFocusSentences(lessons,keys,1));
+  keys=keys.concat(_bjStarKeys(lessons,keys,6));
   if(!keys.length&&lessonId){
     // Alles van deze les herhaald: oefen dan gewoon wat je al kent
     keys=shuffle(lessons.flatMap(l=>l.items.map(i=>i.hz)).filter(hz=>_bjIntro(st[hz]))).slice(0,15);
   }
   if(!keys.length){showToast('Alles herhaald — kom later terug');return;}
   const l=lessonId&&lessons[0];
-  bjStartSession([...new Set(keys)],l?(l.title||'Bijles'):'Bijles-herhaling',{questions:_bjPickQuestions(lessons,1)});
+  // Les 16 (vergelijken): een paar keer -tar / -tarin plakken
+  const comp=lessonId==='bl16'?3:(!lessonId&&_bjCompStarted()?1:0);
+  bjStartSession([...new Set(keys)],l?(l.title||'Bijles'):'Bijles-herhaling',{questions:_bjPickQuestions(lessons,1),comp});
 }
 function bjPractice(lessonId){ bjStartReview(lessonId); }
+
+// ── Vergelijken: -tar / -tarin erachter plakken (geen losse woorden om te leren) ──
+const BJ_ADJ=[
+  ['کلان','kalaan','groot'],['خورد','khurd','klein'],['مقبول','maqbool','mooi'],['ارزان','arzan','goedkoop'],
+  ['قیمتی','qimati','duur'],['گرم','garm','warm'],['سرد','sard','koud'],['دور','door','ver'],['نزدیک','nazdik','dichtbij'],
+  ['خوشمزه','khosh-maza','lekker'],['آرام','aram','rustig'],['لاغر','laaghar','dun'],['مهربان','mehrabaan','lief'],
+  ['نرم','narm','zacht'],['شلوغ','shuloogh','druk'],['هوشیار','hoshiyar','slim'],['چاق','chaaq','mollig']
+];
+function _bjCompStarted(){ const st=_bjStore(), l=_bjFind('bl16'); return !!l&&l.items.some(i=>_bjIntro(st[i.hz])); }
+function _bjCompExercises(n,roman){
+  return shuffle([...BJ_ADJ]).slice(0,n).map(([hz,tr,nl])=>{
+    const sup=Math.random()<0.4, suf=sup?'tarin':'tar';
+    const ans=roman?`${tr}-${suf}`:`${hz}\u200c${sup?'ترین':'تر'}`;
+    return {type:'type',loose:true,title:'Plak -tar of -tarin erachter',
+      w:{hz:ans,nl:`${nl} → ${sup?'het meest':'meer'} (…-${suf})`,tr:''},
+      hintBase:roman?tr:`${hz} (${tr})`};
+  });
+}
 // 'Toch alles oefenen': zonder stappen, alles van de les door elkaar
 function bjPracticeAll(lessonId){
   seedBijles();
