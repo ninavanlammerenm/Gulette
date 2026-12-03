@@ -1152,6 +1152,75 @@ Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
     {id:'bl15_w30', section:'Gesprek', hz:'اونا خیلی سخاوتمند و مهمان‌دوست استن', tr:'ona kheili sakhawat-mand wa mehmaan-dost astan', nl:'Zij zijn heel vrijgevig en gastvrij'},
     {id:'bl15_w31', section:'Gesprek', hz:'او خیلی آرام و با ادب استه، اما دَ کار خود خیلی زحمتکش و زیرک استه', tr:'oo kheili aram wa ba-adab asta, amma da kaar-e khud kheili zahmat-kash wa zerak asta', nl:'Ze is rustig en beleefd, maar in haar werk heel hardwerkend en pienter'}
   ]
+},
+{
+  id:'bl16',
+  title:'Les 16: vergelijken (-tar en -tarin)',
+  date:'2026-12-03',
+  notes:`Dingen en mensen vergelijken: groter, goedkoper, het beste.
+
+-tar = meer (vergrotende trap): garm → garm-tar (warmer) · kalaan → kalaan-tar (groter)
+-tarin = meest (overtreffende trap): kalaan-tarin (grootst) · khosh-maza-tarin (lekkerst)
+Let op, onregelmatig: khub → behtar (beter) → behtarin (best)
+
+Vergelijken: A az B …-tar asta = A is …-er dan B
+emrooz hawa az dirooz garm-tar asta = vandaag is het warmer dan gisteren
+Ook: nisbat ba (vergeleken met) · az hama (van allemaal)
+
+Van je docent: nazdik (niet kardik) · jay-e behtar (een betere plek) · del-khushi (geluk)
+
+In de PDF stond bozorg-tar en yakh-tar; in de app staat kalaan-tar en sard-tar, net als in je eerdere lessen.
+
+Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
+  items:[
+    {id:'bl16_w0', section:'Groter en grootst', hz:'کلان‌تر', tr:'kalaan-tar', nl:'Groter', note:'In de PDF: bozorg-tar'},
+    {id:'bl16_w1', section:'Groter en grootst', hz:'کلان‌ترین', tr:'kalaan-tarin', nl:'Grootst'},
+    {id:'bl16_w2', section:'Groter en grootst', hz:'خوردتر', tr:'khurd-tar', nl:'Kleiner'},
+    {id:'bl16_w3', section:'Groter en grootst', hz:'خوردترین', tr:'khurd-tarin', nl:'Kleinst'},
+    {id:'bl16_w4', section:'Groter en grootst', hz:'مقبول‌تر', tr:'maqbool-tar', nl:'Mooier'},
+    {id:'bl16_w5', section:'Groter en grootst', hz:'مقبول‌ترین', tr:'maqbool-tarin', nl:'Mooist'},
+    {id:'bl16_w6', section:'Groter en grootst', hz:'قیمتی‌تر', tr:'qimati-tar', nl:'Duurder'},
+    {id:'bl16_w7', section:'Groter en grootst', hz:'ارزان‌تر', tr:'arzan-tar', nl:'Goedkoper'},
+    {id:'bl16_w8', section:'Groter en grootst', hz:'خوشمزه‌تر', tr:'khosh-maza-tar', nl:'Lekkerder'},
+    {id:'bl16_w9', section:'Groter en grootst', hz:'خوشمزه‌ترین', tr:'khosh-maza-tarin', nl:'Lekkerst'},
+    {id:'bl16_w10', section:'Groter en grootst', hz:'گرم‌تر', tr:'garm-tar', nl:'Warmer'},
+    {id:'bl16_w11', section:'Groter en grootst', hz:'سردتر', tr:'sard-tar', nl:'Kouder', note:'In de PDF: yakh-tar'},
+    {id:'bl16_w12', section:'Groter en grootst', hz:'نزدیک‌تر', tr:'nazdik-tar', nl:'Dichterbij', note:'Je docent: nazdik in plaats van kardik'},
+    {id:'bl16_w13', section:'Groter en grootst', hz:'دورتر', tr:'door-tar', nl:'Verder weg'},
+    {id:'bl16_w14', section:'Groter en grootst', hz:'بهتر', tr:'behtar', nl:'Beter'},
+    {id:'bl16_w15', section:'Groter en grootst', hz:'بهترین', tr:'behtarin', nl:'Best'},
+    {id:'bl16_w16', section:'Groter en grootst', hz:'بدتر', tr:'bad-tar', nl:'Erger / slechter'},
+    {id:'bl16_w17', section:'Groter en grootst', hz:'آرام‌تر', tr:'aram-tar', nl:'Rustiger'},
+    {id:'bl16_w18', section:'Vergelijken', hz:'از', tr:'az', nl:'Dan (bij vergelijken)'},
+    {id:'bl16_w19', section:'Vergelijken', hz:'نسبت به', tr:'nisbat ba', nl:'Vergeleken met'},
+    {id:'bl16_w20', section:'Vergelijken', hz:'از همه', tr:'az hama', nl:'Van allemaal (het meest)'},
+    {id:'bl16_w21', section:'Vergelijken', hz:'مقایسه می‌کنم', tr:'muqayesa mukunum', nl:'Ik vergelijk'},
+    {id:'bl16_w22', section:'Vergelijken', hz:'خراب', tr:'kharaab', nl:'Slecht / kapot'},
+    {id:'bl16_w23', section:'Vergelijken', hz:'شلوغ', tr:'shuloogh', nl:'Druk (vol mensen)'},
+    {id:'bl16_w24', section:'Vergelijken', hz:'نرم', tr:'narm', nl:'Zacht'},
+    {id:'bl16_w25', section:'Vergelijken', hz:'قالین', tr:'qaleen', nl:'Tapijt'},
+    {id:'bl16_w26', section:'Vergelijken', hz:'کشمش', tr:'keshmesh', nl:'Rozijnen'},
+    {id:'bl16_w27', section:'Vergelijken', hz:'انسان', tr:'insan', nl:'Mens / persoon'},
+    {id:'bl16_w28', section:'Vergelijken', hz:'دلخوشی', tr:'del-khushi', nl:'Geluk / blijdschap', note:'Je docent: happiness = del-khushi'},
+    {id:'bl16_w29', section:'Vergelijken', hz:'جای بهتر', tr:'jay-e behtar', nl:'Een betere plek', note:'Je docent: jay-e'},
+    {id:'bl16_w30', section:'Zinnen', hz:'این لباس نسبت به آن لباس خیلی مقبول‌تر استه', tr:'in lebas nisbat ba aan lebas kheili maqbool-tar asta', nl:'Deze jurk is veel mooier dan die jurk'},
+    {id:'bl16_w31', section:'Zinnen', hz:'مرکز خرید از سوپرمارکیت دورتر استه', tr:'markaz-e kharid az supermarket door-tar asta', nl:'Het winkelcentrum is verder dan de supermarkt'},
+    {id:'bl16_w32', section:'Zinnen', hz:'قهوه این کافی از همه خوشمزه‌ترین استه', tr:'qahwa-ye in cafe az hama khosh-maza-tarin asta', nl:'De koffie in dit café is het lekkerst van allemaal'},
+    {id:'bl16_w33', section:'Zinnen', hz:'کدام یک از این دو موتر بهتر استه؟', tr:'kudam yak az in do motar behtar asta?', nl:'Welke auto van de twee is beter?'},
+    {id:'bl16_w34', section:'Zinnen', hz:'این خانه از خانه مو کلان‌تر و قیمتی‌تر استه', tr:'in khana az khana-ye mo kalaan-tar wa qimati-tar asta', nl:'Dit huis is groter en duurder dan het onze'},
+    {id:'bl16_w35', section:'Zinnen', hz:'امروز هوا از دیروز گرم‌تر استه', tr:'emrooz hawa az dirooz garm-tar asta', nl:'Vandaag is het warmer dan gisteren'},
+    {id:'bl16_w36', section:'Zinnen', hz:'شما بهترین و مهربان‌ترین انسان استید', tr:'shuma behtarin wa mehrabaan-tarin insan asted', nl:'U bent de beste en liefste persoon'},
+    {id:'bl16_w37', section:'Zinnen verbinden', hz:'این لباس مقبول‌تر استه و ارزان‌تر هم استه', tr:'in lebas maqbool-tar asta wa arzan-tar ham asta', nl:'Deze jurk is mooier en ook goedkoper'},
+    {id:'bl16_w38', section:'Zinnen verbinden', hz:'این موتر کلان‌تر استه، اما قیمتی‌تر استه', tr:'in motar kalaan-tar asta, amma qimati-tar asta', nl:'Deze auto is groter, maar duurder'},
+    {id:'bl16_w39', section:'Zinnen verbinden', hz:'من این خانه را خوش دارم چونکه نزدیک‌تر استه', tr:'ma in khana ra khosh darum chun-ki nazdik-tar asta', nl:'Ik vind dit huis fijn omdat het dichterbij is'},
+    {id:'bl16_w40', section:'Zinnen verbinden', hz:'این دکان بهترین کشمش را داره، پس از اینجا خرید می‌کنیم', tr:'in dukan behtarin keshmesh ra daara, pas az inja kharid mukunem', nl:'Deze winkel heeft de beste rozijnen, dus we kopen hier'},
+    {id:'bl16_w41', section:'Zinnen verbinden', hz:'امستردام از اوترخت کلان‌تر و شلوغ‌تر استه', tr:'Amsterdam az Utrecht kalaan-tar wa shuloogh-tar asta', nl:'Amsterdam is groter en drukker dan Utrecht'},
+    {id:'bl16_w42', section:'Gesprek', hz:'این قالین سرخ خیلی مقبول‌تر و نرم‌تر استه، اما قیمتی‌تر هم استه', tr:'in qaleen-e soorkh kheili maqbool-tar wa narm-tar asta, amma qimati-tar ham asta', nl:'Dit rode tapijt is mooier en zachter, maar ook duurder'},
+    {id:'bl16_w43', section:'Gesprek', hz:'راست می‌گی', tr:'rast mugi', nl:'Je hebt gelijk'},
+    {id:'bl16_w44', section:'Gesprek', hz:'آن کافی نزدیک‌تر استه و قهوه‌اش خوشمزه‌تر استه', tr:'aan cafe nazdik-tar asta wa qahwa-ash khosh-maza-tar asta', nl:'Dat café is dichterbij en de koffie is er lekkerder'},
+    {id:'bl16_w45', section:'Gesprek', hz:'اما این کافی میزهای کلان‌تر و جای بهتر داره', tr:'amma in cafe mez-ho-ye kalaan-tar wa jay-e behtar daara', nl:'Maar dit café heeft grotere tafels en een betere plek', note:'Je docent: jay-e behtar'},
+    {id:'bl16_w46', section:'Gesprek', hz:'ایستگاه بس خیلی نزدیک استه، پس پیاده می‌ریم', tr:'istgah-e bus kheili nazdik asta, pas piyada murem', nl:'De bushalte is heel dichtbij, dus we gaan lopen'}
+  ]
 }
 ];
 
@@ -1269,5 +1338,12 @@ const BIJLES_QUESTIONS={
     {id:'bl15_q2', q:'کی را خیلی خوش داری و چرا؟', qtr:'ki ra kheili khosh dari wa chera?', nl:'Van wie hou je heel erg, en waarom? (gebruik chun-ki)', expect:['دارم'], ex:'ma khaala-ye khud ra kheili khosh darum chun-ki oo kheili mehrabaan asta', exhz:'من خاله خود را خیلی خوش دارم چونکه او خیلی مهربان استه'},
     {id:'bl15_q3', q:'دو چیز مخالف را با اما بگو', qtr:'do chiz-e mukhalif ra ba amma bugo', nl:'Noem twee tegenstellingen met amma (bijv. dun maar sterk)', expect:['استه'], ex:'oo laaghar asta amma kheili qawi wa zahmat-kash asta', exhz:'او لاغر استه اما خیلی قوی و زحمتکش استه'},
     {id:'bl15_q4', q:'به کسی یک تعریف خوب بگو', qtr:'ba kasi yak tarif-e khub bugo', nl:'Geef iemand een beleefd compliment over zijn of haar karakter', expect:['استید'], ex:'tashakkur kheili ziad! shuma kheili mehrabaan asted', exhz:'تشکر خیلی زیاد! شما خیلی مهربان استید'}
+  ],
+  bl16:[
+    {id:'bl16_q0', q:'امستردام و اوترخت را مقایسه کو', qtr:'Amsterdam wa Utrecht ra muqayesa ku', nl:'Vergelijk Amsterdam en Utrecht (gebruik -tar en az)', expect:['استه'], ex:'Amsterdam az Utrecht kalaan-tar wa shuloogh-tar asta', exhz:'امستردام از اوترخت کلان‌تر و شلوغ‌تر استه'},
+    {id:'bl16_q1', q:'دو لباس را مقایسه کو، با اما', qtr:'do lebas ra muqayesa ku, ba amma', nl:'Vergelijk twee kledingstukken (duurder, goedkoper, amma)', expect:['استه'], ex:'in lebas nisbat ba aan lebas maqbool-tar asta, amma qimati-tar asta', exhz:'این لباس نسبت به آن لباس مقبول‌تر استه، اما قیمتی‌تر استه'},
+    {id:'bl16_q2', q:'کدام رستورانت بهترین غذا را داره و چرا؟', qtr:'kudam restaurant behtarin ghaza ra daara wa chera?', nl:'Welk restaurant heeft het beste eten, en waarom? (chun-ki)', expect:['داره'], ex:'in restaurant behtarin ghaza ra daara chun-ki ghaza-ash kheili khosh-maza asta', exhz:'این رستورانت بهترین غذا را داره چونکه غذایش خیلی خوشمزه استه'},
+    {id:'bl16_q3', q:'امروز هوا از دیروز چطور استه؟', qtr:'emrooz hawa az dirooz chetor asta?', nl:'Hoe is het weer vandaag vergeleken met gisteren? (pas)', expect:['استه','می\u200cکنیم'], ex:'emrooz hawa az dirooz garm-tar asta, pas piyada-rawi mukunem', exhz:'امروز هوا از دیروز گرم‌تر استه، پس پیاده‌روی می‌کنیم'},
+    {id:'bl16_q4', q:'به خوشو یک تعریف خوب بگو', qtr:'ba khoshoo yak tarif-e khub bugo', nl:'Geef je schoonmoeder een compliment (mehrabaan-tarin)', expect:['استید'], ex:'shuma mehrabaan-tarin insan asted! tashakkur kheili ziad, khana aabaad!', exhz:'شما مهربان‌ترین انسان استید! تشکر خیلی زیاد، خانه آباد!'}
   ]
 };
