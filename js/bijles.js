@@ -583,19 +583,20 @@ function bjPractice(lessonId){ bjStartReview(lessonId); }
 
 // ── Vergelijken: -tar / -tarin erachter plakken (geen losse woorden om te leren) ──
 const BJ_ADJ=[
-  ['کلان','kalaan','groot'],['خورد','khurd','klein'],['مقبول','maqbool','mooi'],['ارزان','arzan','goedkoop'],
-  ['قیمتی','qimati','duur'],['گرم','garm','warm'],['سرد','sard','koud'],['دور','door','ver'],['نزدیک','nazdik','dichtbij'],
-  ['خوشمزه','khosh-maza','lekker'],['آرام','aram','rustig'],['لاغر','laaghar','dun'],['مهربان','mehrabaan','lief'],
-  ['نرم','narm','zacht'],['شلوغ','shuloogh','druk'],['هوشیار','hoshiyar','slim'],['چاق','chaaq','mollig']
+  ['کلان','kalaan','groter','grootst'],['خورد','khurd','kleiner','kleinst'],['مقبول','maqbool','mooier','mooist'],
+  ['ارزان','arzan','goedkoper','goedkoopst'],['قیمتی','qimati','duurder','duurst'],['گرم','garm','warmer','warmst'],
+  ['سرد','sard','kouder','koudst'],['دور','door','verder weg','het verst weg'],['نزدیک','nazdik','dichterbij','het dichtstbij'],
+  ['خوشمزه','khosh-maza','lekkerder','lekkerst'],['آرام','aram','rustiger','rustigst'],['لاغر','laaghar','dunner','dunst'],
+  ['مهربان','mehrabaan','liever','liefst'],['نرم','narm','zachter','zachtst'],['شلوغ','shuloogh','drukker','drukst'],
+  ['هوشیار','hoshiyar','slimmer','slimst'],['چاق','chaaq','molliger','molligst']
 ];
 function _bjCompStarted(){ const st=_bjStore(), l=_bjFind('bl16'); return !!l&&l.items.some(i=>_bjIntro(st[i.hz])); }
 function _bjCompExercises(n,roman){
-  return shuffle([...BJ_ADJ]).slice(0,n).map(([hz,tr,nl])=>{
+  return shuffle([...BJ_ADJ]).slice(0,n).map(([hz,tr,comp,sup2])=>{
     const sup=Math.random()<0.4, suf=sup?'tarin':'tar';
     const ans=roman?`${tr}-${suf}`:`${hz}\u200c${sup?'ترین':'تر'}`;
-    return {type:'type',loose:true,title:'Plak -tar of -tarin erachter',
-      w:{hz:ans,nl:`${nl} → ${sup?'het meest':'meer'} (…-${suf})`,tr:''},
-      hintBase:roman?tr:`${hz} (${tr})`};
+    // Alleen het Nederlandse woord: het antwoord niet voorzeggen
+    return {type:'type',loose:true,title:'Vergelijken (-tar / -tarin)',w:{hz:ans,nl:sup?sup2:comp,tr:''}};
   });
 }
 // 'Toch alles oefenen': zonder stappen, alles van de les door elkaar
@@ -711,7 +712,7 @@ function bjNoteSpelling(hz){
 }
 function _bjFormOf(x){ x=String(x||''); return _BJ_ALLFORMS.find(f=>f.hz===x)||_BJ_ALLFORMS.find(f=>f.trs.includes(x.toLowerCase())); }
 function bjLogVerbError(correct,chosen){
-  const a=_bjFormOf(correct), b=_bjFormOf(chosen); if(!a||!b)return;
+  const a=_bjFormOf(correct), b=_bjFormOf(chosen); if(!a||!b||a.fam===b.fam)return;
   const log=_bjLog(), k=a.hz+'|'+b.hz;
   log.verb[k]=(log.verb[k]||0)+1; save();
 }
@@ -757,14 +758,17 @@ function _bjByPriority(keys){
 // Werkwoordfamilies die je de laatste tijd verwart
 function _bjWeakFams(){
   const fams=new Set();
-  Object.entries(_bjLog().verb).forEach(([k,n])=>{ if(n>=2){ const f=_bjFormOf(k.split('|')[0]); if(f) fams.add(f.fam); } });
+  Object.entries(_bjLog().verb).forEach(([k,n])=>{
+    const [a,b]=k.split('|').map(_bjFormOf);
+    if(n>=2&&a&&(!b||b.fam!==a.fam)) fams.add(a.fam);
+  });
   return fams;
 }
 function _bjFocusSentences(lessons,exclude,max){
   const fams=_bjWeakFams(); if(!fams.size) return [];
   const st=_bjStore(), ex=new Set(exclude);
   const now=Date.now();
-  const cands=lessons.flatMap(l=>l.items).filter(it=>_bjIsSentence(it)&&!ex.has(it.hz)&&_bjIntro(st[it.hz])&&!_bjSnoozed(st[it.hz])&&!(st[it.hz].seenAt&&now-st[it.hz].seenAt<24*3600e3)&&(()=>{const v=_bjFindVerb(it.hz.trim(),false);return v&&fams.has(v.form.fam);})());
+  const cands=lessons.flatMap(l=>l.items).filter(it=>_bjIsSentence(it)&&!ex.has(it.hz)&&_bjIntro(st[it.hz])&&!_bjSnoozed(st[it.hz])&&!(st[it.hz].seenAt&&now-st[it.hz].seenAt<72*3600e3)&&(()=>{const v=_bjFindVerb(it.hz.trim(),false);return v&&fams.has(v.form.fam);})());
   return shuffle([...new Set(cands.map(i=>i.hz))]).slice(0,max);
 }
 // Typen: één letter verschil (bij langere woorden twee) telt als bijna goed
