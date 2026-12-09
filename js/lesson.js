@@ -1089,7 +1089,7 @@ function startDailyReview(){
   const allEntries=Object.entries(S.vocab);
   const due=allEntries.filter(([,v])=>isDue(v));
   const bjDueN=bjInDaily()?Object.entries(S.bvocab||{}).filter(([hz,v])=>bjDailyOk(hz,v)).length:0;
-  const starN=allEntries.filter(([,v])=>v.pinned).length;
+  const starN=allEntries.filter(([,v])=>v.pinned&&v.starDay!==new Date().toDateString()).length;
   if(due.length===0&&bjDueN===0&&!starN){showToast('Geen reviews nu! Kom later terug.');return;}
 
   const dueSlice=shuffle(due).slice(0,25);
@@ -1103,7 +1103,10 @@ function startDailyReview(){
   ];
   // Belangrijke woorden (★ in de woordenlijst): altijd een paar mee, ongeacht niveau
   const inPool=new Set([...dueSlice,...interleaved].map(([hz])=>hz));
-  const starred=shuffle(allEntries.filter(([hz,v])=>v.pinned&&!inPool.has(hz))).slice(0,6);
+  // ...maar elk woord met een ster hooguit één keer per dag extra
+  const _today=new Date().toDateString();
+  const starred=shuffle(allEntries.filter(([hz,v])=>v.pinned&&!inPool.has(hz)&&v.starDay!==_today)).slice(0,6);
+  starred.forEach(([,v])=>{ v.starDay=_today; });
   const pool=shuffle([...dueSlice,...interleaved,...starred]);
 
   const reviewWords=pool.map(([hz,v])=>({

@@ -215,7 +215,7 @@ function renderBijles(){
   }
   const all=_bjLessonsOrdered();
   const due=_bjDueKeys(all).length, nw=Math.min(_bjNewPerSession(due),_bjNewCandidates(all).length);
-  const starN=Object.values(_bjStore()).filter(v=>v&&v.star&&v.intro).length;
+  const starN=Object.values(_bjStore()).filter(v=>v&&v.star&&v.intro&&v.starDay!==_starToday()).length;
   const active=due||nw||starN;
   const hero=total?`<div class="review-hero${active?'':' done'}" style="margin:0 0 14px" onclick="${active?'bjStartReview()':"showToast('Alles herhaald — kom later terug')"}">
       <div class="rh-deco">📝</div>
@@ -290,12 +290,14 @@ function bjToggleStar(lid,iid){
   showToast(st[it.hz].star?'★ Belangrijk: komt vaker terug':'Niet meer gemarkeerd');
   renderBijles();
 }
-// Belangrijke woorden: altijd een paar mee, ongeacht niveau (niet vaker dan eens per 2 uur)
+// Belangrijke woorden: komen mee ongeacht niveau, maar elk woord hooguit één keer per dag
+function _starToday(){ return new Date().toDateString(); }
 function _bjStarKeys(lessons,exclude,max){
-  const st=_bjStore(), now=Date.now(), ex=new Set(exclude);
+  const st=_bjStore(), ex=new Set(exclude), today=_starToday();
   const all=[...new Set(lessons.flatMap(l=>l.items.map(i=>i.hz)))].filter(hz=>st[hz]&&st[hz].star&&!ex.has(hz));
-  const rested=all.filter(hz=>!st[hz].seenAt||now-st[hz].seenAt>2*3600e3);
-  return shuffle(rested.length?rested:all).slice(0,max);
+  const pick=shuffle(all.filter(hz=>st[hz].starDay!==today&&!(st[hz].seenAt&&new Date(st[hz].seenAt).toDateString()===today))).slice(0,max);
+  pick.forEach(hz=>{ st[hz].starDay=today; });
+  return pick;
 }
 function _bjItemList(l,items,st){
   let lastSec=null;
