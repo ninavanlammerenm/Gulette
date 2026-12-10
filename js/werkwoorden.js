@@ -118,6 +118,10 @@ const WW_RAW=[
   {id:'ww_piyadarawi',nl:'een wandeling maken',say:'ik wandel',h:'kardan',core:['پیاده‌روی','piyada-rawi','wandeling']},
   {id:'ww_tawsif',nl:'beschrijven',say:'ik beschrijf',h:'kardan',core:['توصیف','tawsif','beschrijving']},
   {id:'ww_muqayesa',nl:'vergelijken',say:'ik vergelijk',h:'kardan',core:['مقایسه','muqayesa','vergelijking']},
+  {id:'ww_ehsaas',nl:'voelen',say:'ik voel',h:'kardan',core:['احساس','ehsaas','gevoel']},
+  {id:'ww_tamrin',nl:'oefenen',say:'ik oefen',h:'kardan',core:['تمرین','tamrin','oefening']},
+  {id:'ww_nega',nl:'kijken (naar)',say:'ik kijk',h:'kardan',core:['نگاه','nega','blik']},
+  {id:'ww_suhbat',nl:'praten (een gesprek voeren)',say:'ik praat',h:'kardan',core:['صحبت','suhbat','gesprek'],note:'vergelijk: gap mi-zanum = kletsen'},
   {id:'ww_farq',nl:'uitmaken',say:'het maakt niet uit',h:'kardan',p:'3s',hf:['نمی‌کنه','nami-kuna','het doet niet'],core:['فرق','farq','verschil']},
   // woord + mi-shum (worden)
   {id:'ww_khwab',nl:'gaan slapen',say:'ik ga slapen',h:'shudan',core:['خواب','khwab','slaap']},
@@ -130,6 +134,9 @@ const WW_RAW=[
   {id:'ww_sardshudan',nl:'koud worden',say:'het wordt koud',h:'shudan',p:'3s',core:['سرد','sard','koud']},
   {id:'ww_sawar',nl:'instappen',say:'ik stap in',h:'shudan',core:['سوار','sawar','opgestapt']},
   {id:'ww_shuru',nl:'beginnen',say:'het begint',h:'shudan',p:'3s',core:['شروع','shuru','begin']},
+  {id:'ww_dilgaram',nl:'bemoedigd worden',say:'ik word bemoedigd',h:'shudan',core:['دلگرم','dil-garam','bemoedigd']},
+  {id:'ww_diltang',nl:'heimwee krijgen',say:'ik krijg heimwee',h:'shudan',core:['دلتنگ','diltang','heimwee']},
+  {id:'ww_manda',nl:'moe worden',say:'ik word moe',h:'shudan',core:['مانده','manda','moe']},
   {id:'ww_gum',nl:'kwijt zijn',say:'het is kwijt',h:'shudan',p:'3s',hf:['شده','shuda','is geworden'],core:['گم','gum','kwijt']},
   {id:'ww_tir',nl:'voorbij zijn (tijd)',say:'het is over (vijf over…)',h:'shudan',p:'3s',hf:['شده','shuda','is geworden'],core:['تیر','tir','voorbij']},
   // woord + darum (hebben)
@@ -140,6 +147,7 @@ const WW_RAW=[
   {id:'ww_zaroorat',nl:'nodig hebben',say:'ik heb het nodig',h:'dashtan',core:['ضرورت','zaroorat','behoefte']},
   {id:'ww_lazim',nl:'echt nodig hebben',say:'ik heb het echt nodig',h:'dashtan',core:['لازم','lazim','nodig']},
   {id:'ww_tab',nl:'koorts hebben',say:'ik heb koorts',h:'dashtan',core:['تب','tab','koorts']},
+  {id:'ww_angeza',nl:'zin hebben / gemotiveerd zijn',say:'ik heb zin',h:'dashtan',core:['انگیزه','angeza','motivatie']},
   {id:'ww_khabar',nl:'ervan weten',say:'weet jij ervan?',h:'dashtan',p:'2s',core:['خبر','khabar','nieuws']},
   {id:'ww_khoshmeya',nl:'heerlijk vinden',say:'ik vind het heerlijk (het bevalt me)',h:'dashtan',p:'3s',hf:['میایه','me-ya','het komt'],fams:['komen'],avoid:['dashtan'],core:['خوش','khosh','fijn'],note:'qahwa khosh-am me-ya = ik vind koffie lekker · khosh-e tu me-ya = jij · khosh-esh me-ya = hij/zij — vergelijk: khosh darum = ik hou van'},
   // woord + mi-zanum (slaan)

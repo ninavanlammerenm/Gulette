@@ -1222,6 +1222,60 @@ Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
     {id:'bl16_w45', section:'Gesprek', hz:'اما این کافی میزهای کلان‌تر و جای بهتر داره', tr:'amma in cafe mez-ho-ye kalaan-tar wa jay-e behtar daara', nl:'Maar dit café heeft grotere tafels en een betere plek', note:'Je docent: jay-e behtar'},
     {id:'bl16_w46', section:'Gesprek', hz:'ایستگاه بس خیلی نزدیک استه، پس پیاده می‌ریم', tr:'istgah-e bus kheili nazdik asta, pas piyada murem', nl:'De bushalte is heel dichtbij, dus we gaan lopen'}
   ]
+},
+{
+  id:'bl17',
+  title:'Les 17: gevoelens en motivatie',
+  date:'2026-12-10',
+  notes:`Zeggen hoe je je voelt, vragen hoe het met iemand gaat, en iemand bemoedigen.
+
+Hoe je bent: ma … astum (ik ben …): ma emrooz kheili ba-angeza astum
+Wat je voelt: ehsaas mukunum (ik voel) · tu chetor ehsaas mukuni? (hoe voel jij je?)
+Iets worden: manda mi-shum (ik word moe) · diltang mi-shum (ik krijg heimwee) · dil-garam mi-shum (ik word bemoedigd)
+
+Van je docent: ba-angeza (gemotiveerd) · angeza darum (ik heb zin) · omidvar (hoopvol) · ehsaas mukunum
+Werkwoorden met kardan op een rij: ehsaas, fekr, tamrin, nega, suhbat + mukunum
+
+Bemoedigen: dil-et jam basha! · khoda mehrabaan asta! · zahmat-et be-fayda nami-ra!
+
+Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
+  items:[
+    {id:'bl17_w0', section:'Gevoelens', hz:'خوشحال', tr:'khoshhal', nl:'Blij / gelukkig'},
+    {id:'bl17_w1', section:'Gevoelens', hz:'شاد', tr:'shad', nl:'Vrolijk'},
+    {id:'bl17_w2', section:'Gevoelens', hz:'با انگیزه', tr:'ba-angeza', nl:'Gemotiveerd', note:'Je docent: ba-angeza in plaats van pur-angeza'},
+    {id:'bl17_w3', section:'Gevoelens', hz:'بی انگیزه', tr:'be-angeza', nl:'Ongemotiveerd / futloos'},
+    {id:'bl17_w4', section:'Gevoelens', hz:'مانده', tr:'manda', nl:'Moe'},
+    {id:'bl17_w5', section:'Gevoelens', hz:'دلتنگ', tr:'diltang', nl:'Heimwee / iemand missen'},
+    {id:'bl17_w6', section:'Gevoelens', hz:'بی‌قرار', tr:'be-qarar', nl:'Onrustig / bezorgd'},
+    {id:'bl17_w7', section:'Gevoelens', hz:'امیدوار', tr:'omidvar', nl:'Hoopvol', note:'Je docent: omidvar'},
+    {id:'bl17_w8', section:'Gevoelens', hz:'شاکر', tr:'shakir', nl:'Dankbaar', note:'Je docent zette hier een streepje bij — vraag na'},
+    {id:'bl17_w9', section:'Gevoelens', hz:'احساس', tr:'ehsaas', nl:'Gevoel'},
+    {id:'bl17_w10', section:'Gevoelens', hz:'احوال', tr:'ahwal', nl:'Hoe het met je gaat (gemoed)'},
+    {id:'bl17_w11', section:'Gevoelens', hz:'جالب', tr:'jaleeb', nl:'Interessant'},
+    {id:'bl17_w12', section:'Gevoelens', hz:'احساس می‌کنم', tr:'ehsaas mukunum', nl:'Ik voel (me)', note:'Je docent: … munoom (mukunum)'},
+    {id:'bl17_w13', section:'Gevoelens', hz:'انگیزه دارم', tr:'angeza darum', nl:'Ik heb motivatie / zin', note:'Je docent: have motivation = angeza daram'},
+    {id:'bl17_w14', section:'Gevoelens', hz:'دلگرم می‌شم', tr:'dil-garam mi-shum', nl:'Ik word bemoedigd'},
+    {id:'bl17_w15', section:'Werkwoorden met kardan', hz:'من احساس خوشحالی می‌کنم', tr:'ma ehsaas-e khoshhali mukunum', nl:'Ik voel me blij', note:'Je docent zette ehsas, fekr, tamrin, nega en suhbat + kardan bij elkaar'},
+    {id:'bl17_w16', section:'Werkwoorden met kardan', hz:'تمرین می‌کنم', tr:'tamrin mukunum', nl:'Ik oefen'},
+    {id:'bl17_w17', section:'Werkwoorden met kardan', hz:'نگاه می‌کنم', tr:'nega mukunum', nl:'Ik kijk'},
+    {id:'bl17_w18', section:'Werkwoorden met kardan', hz:'صحبت می‌کنم', tr:'suhbat mukunum', nl:'Ik praat (een gesprek)'},
+    {id:'bl17_w19', section:'Bemoedigen', hz:'دلت جم باشه!', tr:'dil-et jam basha!', nl:'Maak je geen zorgen!', note:'Je docent zette hier een streepje bij — vraag na'},
+    {id:'bl17_w20', section:'Bemoedigen', hz:'خدا مهربان استه!', tr:'khoda mehrabaan asta!', nl:'God is genadig (het komt goed)'},
+    {id:'bl17_w21', section:'Bemoedigen', hz:'زحمتت بی‌فایده نمی‌ره!', tr:'zahmat-et be-fayda nami-ra!', nl:'Je moeite is niet voor niets!'},
+    {id:'bl17_w22', section:'Zinnen', hz:'من امروز خیلی با انگیزه و خوشحال استم', tr:'ma emrooz kheili ba-angeza wa khoshhal astum', nl:'Ik ben vandaag heel gemotiveerd en blij'},
+    {id:'bl17_w23', section:'Zinnen', hz:'بعد از کار یک‌کم مانده می‌شم، اما چای می‌خورم', tr:'bad az kaar yak-kam manda mi-shum, amma chai mi-khurum', nl:'Na het werk word ik een beetje moe, maar ik drink thee'},
+    {id:'bl17_w24', section:'Zinnen', hz:'تو چطور احساس می‌کنی؟ امروز احوالت خوب استه؟', tr:'tu chetor ehsaas mukuni? emrooz ahwal-et khub asta?', nl:'Hoe voel je je? Gaat het goed vandaag?'},
+    {id:'bl17_w25', section:'Zinnen', hz:'من گاهی اوقات دلتنگ می‌شم، اما فامیلم به من کمک می‌کنه', tr:'ma gahi oghat diltang mi-shum, amma faamil-am ba ma kumak mukuna', nl:'Soms heb ik heimwee, maar mijn familie helpt me'},
+    {id:'bl17_w26', section:'Zinnen', hz:'دلت جم باشه! من همیشه همراه تو استم', tr:'dil-et jam basha! ma hamesha hamra-ye tu astum', nl:'Maak je geen zorgen, ik ben altijd bij je'},
+    {id:'bl17_w27', section:'Zinnen', hz:'درس دری خیلی جالب استه، پس من خیلی امیدوار استم', tr:'dars-e Dari kheili jaleeb asta, pas ma kheili omidvar astum', nl:'De Dari-les is heel interessant, dus ik heb veel hoop'},
+    {id:'bl17_w28', section:'Zinnen', hz:'خاله جان خیلی مهربان استه، مرا خیلی دلگرم می‌کنه', tr:'khaala-jan kheili mehrabaan asta, ma ra kheili dil-garam mukuna', nl:'Tante is heel lief, ze moedigt me erg aan'},
+    {id:'bl17_w29', section:'Zinnen', hz:'تشکر خیلی زیاد! شما به من خیلی انگیزه دادید', tr:'tashakkur kheili ziad! shuma ba ma kheili angeza dadid', nl:'Heel erg bedankt, u heeft me veel motivatie gegeven'},
+    {id:'bl17_w30', section:'Zinnen verbinden', hz:'من خیلی خوشحال استم چونکه درس دری خیلی جالب استه', tr:'ma kheili khoshhal astum chun-ki dars-e Dari kheili jaleeb asta', nl:'Ik ben heel blij omdat de Dari-les heel interessant is'},
+    {id:'bl17_w31', section:'Zinnen verbinden', hz:'دیروز یک‌کم بی انگیزه بودم، اما امروز خیلی با انگیزه استم', tr:'dirooz yak-kam be-angeza budum, amma emrooz kheili ba-angeza astum', nl:'Gisteren had ik weinig zin, maar vandaag ben ik heel gemotiveerd'},
+    {id:'bl17_w32', section:'Gesprek', hz:'خدا را شکر خوب استم، اما امروز یک‌کم مانده استم', tr:'khoda ra shukr khub astum, amma emrooz yak-kam manda astum', nl:'Godzijdank goed, maar vandaag ben ik een beetje moe'},
+    {id:'bl17_w33', section:'Gesprek', hz:'آب و چای گرم بخور، رست کو!', tr:'aab wa chai-ye garm bukhur, rest ku!', nl:'Drink water en warme thee en rust uit!'},
+    {id:'bl17_w34', section:'Gesprek', hz:'شما را که می‌بینم خیلی دلگرم می‌شم', tr:'shuma ra ki mi-binum kheili dil-garam mi-shum', nl:'Als ik u zie, voel ik me meteen beter'}
+  ]
 }
 ];
 
@@ -1346,5 +1400,12 @@ const BIJLES_QUESTIONS={
     {id:'bl16_q2', q:'کدام رستورانت بهترین غذا را داره و چرا؟', qtr:'kudam restaurant behtarin ghaza ra daara wa chera?', nl:'Welk restaurant heeft het beste eten, en waarom? (chun-ki)', expect:['داره'], ex:'in restaurant behtarin ghaza ra daara chun-ki ghaza-ash kheili khosh-maza asta', exhz:'این رستورانت بهترین غذا را داره چونکه غذایش خیلی خوشمزه استه'},
     {id:'bl16_q3', q:'امروز هوا از دیروز چطور استه؟', qtr:'emrooz hawa az dirooz chetor asta?', nl:'Hoe is het weer vandaag vergeleken met gisteren? (pas)', expect:['استه','می\u200cکنیم'], ex:'emrooz hawa az dirooz garm-tar asta, pas piyada-rawi mukunem', exhz:'امروز هوا از دیروز گرم‌تر استه، پس پیاده‌روی می‌کنیم'},
     {id:'bl16_q4', q:'به خوشو یک تعریف خوب بگو', qtr:'ba khoshoo yak tarif-e khub bugo', nl:'Geef je schoonmoeder een compliment (mehrabaan-tarin)', expect:['استید'], ex:'shuma mehrabaan-tarin insan asted! tashakkur kheili ziad, khana aabaad!', exhz:'شما مهربان‌ترین انسان استید! تشکر خیلی زیاد، خانه آباد!'}
+  ],
+  bl17:[
+    {id:'bl17_q0', q:'امروز چطور احساس می‌کنی و چرا؟', qtr:'emrooz chetor ehsaas mukuni wa chera?', nl:'Hoe voel je je vandaag, en waarom? (chun-ki)', expect:['استم'], ex:'ma emrooz kheili khoshhal astum chun-ki dars-e Dari kheili jaleeb asta', exhz:'من امروز خیلی خوشحال استم چونکه درس دری خیلی جالب استه'},
+    {id:'bl17_q1', q:'وقتی مانده استی، چه می‌کنی؟', qtr:'waqti manda asti, che mukuni?', nl:'Wat doe je als je moe bent? (amma of pas)', expect:['می\u200cخورم','می\u200cکنم'], ex:'waqti manda astum, chai-ye garm mi-khurum, pas rest mukunum', exhz:'وقتی مانده استم، چای گرم می‌خورم، پس رست می‌کنم'},
+    {id:'bl17_q2', q:'به فامیل یا دوست یک گپ دلگرمی بگو', qtr:'ba faamil ya dost yak gap-e dil-garami bugo', nl:'Zeg iets bemoedigends tegen familie of een vriend', expect:['باشه'], ex:'dil-et jam basha! zahmat-et be-fayda nami-ra, khoda mehrabaan asta!', exhz:'دلت جم باشه! زحمتت بی‌فایده نمی‌ره، خدا مهربان استه!'},
+    {id:'bl17_q3', q:'احساس کردن را برای من، تو و او بگو', qtr:'ehsaas kardan ra baraye ma, tu wa oo bugo', nl:'Vervoeg ehsaas mukunum voor ik, jij en hij of zij', expect:['می\u200cکنم','می\u200cکنی','می\u200cکنه'], ex:'ma ehsaas mukunum, tu ehsaas mukuni, oo ehsaas mukuna', exhz:'من احساس می‌کنم، تو احساس می‌کنی، او احساس می‌کنه'},
+    {id:'bl17_q4', q:'در باره درس دری خود یک گپ با انگیزه بگو', qtr:'da bara-ye dars-e Dari-ye khud yak gap-e ba-angeza bugo', nl:'Zeg iets motiverends over jouw doel met Dari', expect:['استم','می\u200cخایم'], ex:'ma kheili ba-angeza astum, mi-khayum ba faamil gap bezanum. khoda mehrabaan asta!', exhz:'من خیلی با انگیزه استم، می‌خایم به فامیل گپ بزنم. خدا مهربان استه!'}
   ]
 };
