@@ -281,15 +281,21 @@ function renderVocab(){
   renderDrillCards();
   const search=(document.getElementById('vocab-search')?.value||'').toLowerCase().trim();
   const isBj=wFilter==='bijles';
-  const ents=isBj?Object.entries(S.bvocab||{}):Object.entries(S.vocab);
-  const _uniq=_vocabDedupe(ents).length;
-  document.getElementById('rev-sub').textContent=isBj?_uniq+' bijleswoorden':_uniq+' woorden geleerd';
+  // Bijleswoorden staan ook in de gewone lijst (om op te zoeken), met een eigen label
+  const BJ=new Set(Object.keys(S.bvocab||{}));
+  const bjEnts=Object.entries(S.bvocab||{});
+  const courseEnts=Object.entries(S.vocab).filter(([hz])=>!BJ.has(hz));
+  const _isSent=hz=>hz.trim().split(/\s+/).length>=3;
+  const ents=isBj?bjEnts:[...courseEnts,...bjEnts.filter(([hz])=>search||!_isSent(hz))];
+  const _uniq=_vocabDedupe(isBj?bjEnts:courseEnts).length;
+  document.getElementById('rev-sub').textContent=isBj?_uniq+' bijleswoorden':`${_uniq} woorden geleerd · ${bjEnts.length} bijles`;
+  const _bjOk=([hz,v])=>!BJ.has(hz)||v.intro===true; // nog niet geoefende bijleswoorden alleen bij Alle/Bijles
   let list=ents;
-  if(wFilter==='learning') list=ents.filter(([,v])=>(v.masteryLevel||1)>=2&&(v.masteryLevel||1)<=3);
-  else if(wFilter==='mastered') list=ents.filter(([,v])=>(v.masteryLevel||1)>=4);
-  else if(wFilter==='due')      list=ents.filter(([,v])=>isDue(v));
+  if(wFilter==='learning') list=ents.filter(e=>_bjOk(e)&&(e[1].masteryLevel||1)>=2&&(e[1].masteryLevel||1)<=3);
+  else if(wFilter==='mastered') list=ents.filter(e=>_bjOk(e)&&(e[1].masteryLevel||1)>=4);
+  else if(wFilter==='due')      list=ents.filter(e=>_bjOk(e)&&isDue(e[1]));
   else if(wFilter==='fouten')   list=ents.filter(([,v])=>(v.errors||0)>=1).sort(([,a],[,b])=>(b.errors||0)-(a.errors||0));
-  else if(wFilter==='pinned')   list=ents.filter(([,v])=>v.pinned);
+  else if(wFilter==='pinned')   list=ents.filter(([hz,v])=>BJ.has(hz)?v.star:v.pinned);
 
   if(search) list=list.filter(([hz,v])=>
     hz.includes(search)||
@@ -302,7 +308,10 @@ function renderVocab(){
   list=_vocabDedupe(list);
 
   // Sorteren: review-klaar eerst, dan oplopend op mastery (laag = meeste aandacht nodig)
-  list=list.sort(([,a],[,b])=>{
+  list=list.sort(([ha,a],[hb,b])=>{
+    // Nog niet geoefende bijleswoorden onderaan
+    const fa=BJ.has(ha)&&a.intro!==true?1:0, fb=BJ.has(hb)&&b.intro!==true?1:0;
+    if(fa!==fb) return fa-fb;
     const dueA=!a.nr||new Date(a.nr)<=new Date()?0:1;
     const dueB=!b.nr||new Date(b.nr)<=new Date()?0:1;
     if(dueA!==dueB)return dueA-dueB;
@@ -331,6 +340,7 @@ function renderVocab(){
     return;
   }
   el.innerHTML=list.map(([hz,v])=>{
+    const isBj=BJ.has(hz);
     const m=v.masteryLevel||1;
     const pips=masteryPips(m);
     const due=isDue(v);
@@ -338,16 +348,18 @@ function renderVocab(){
     const accent=m>=5?'#83513E':m>=4?'#8AAF7A':m>=3?'#E7AE75':due?'#F28AA1':'#FAD6D3';
     // markeer lange klanken (dubbele klinkers) in de uitspraak
     const pron=(v.tr||'').replace(/([aeiouAEIOU])\1/g,'<span class="lv">$&</span>');
-    const pinned=v.pinned?'★':'☆';
-    return `<div class="wc" data-hz="${hz}"${isBj?' data-bj="1"':''} style="border-left:4px solid ${accent}">
+    const pinned=(isBj?v.star:v.pinned)?'★':'☆';
+    const fresh=isBj&&v.intro!==true;
+    const longHz=hz.trim().split(/\s+/).length>=3||hz.length>11;
+    return `<div class="wc${longHz?' wc-long':''}" data-hz="${hz}"${isBj?' data-bj="1"':''} style="border-left:4px solid ${accent}">
       <div class="wc-hz">${hz}</div>
       <div class="wc-info">
         <div class="wc-pron">${pron}</div>
-        <div class="wc-nl">${v.nl||''}${tagBadgeHTML(v.tag)}</div>
-        <div class="wc-next">${due?'Review nu klaar':'⏱ Review: '+nxt}${v.errors>0?` · ❌ ${v.errors}x fout`:''}</div>
+        <div class="wc-nl">${v.nl||''}${tagBadgeHTML(v.tag)}${isBj&&wFilter!=='bijles'?' <span class="wc-bj-tag">📝 bijles</span>':''}</div>
+        <div class="wc-next">${fresh?'Nog niet geoefend':due?'Review nu klaar':'⏱ Review: '+nxt}${v.errors>0?` · ❌ ${v.errors}x fout`:''}</div>
       </div>
       <button class="spk-btn wc-spk" onclick="event.stopPropagation();speakHz('${hz}','${(v.tr||'').replace(/'/g,"\\'")}')">🔊</button>
-      ${isBj?'':`<button class="wc-pin" onclick="event.stopPropagation();togglePin('${hz}')">${pinned}</button>`}
+      <button class="wc-pin" onclick="event.stopPropagation();${isBj?`bjToggleStarHz('${hz}')`:`togglePin('${hz}')`}">${pinned}</button>
       <div class="m-pips">${pips}</div>
     </div>`;
   }).join('');
@@ -498,7 +510,7 @@ function renderProfile(){
   updateSkipListeningBtn();
   updateFontBtns();
   const _vEl=document.getElementById('app-version');
-  if(_vEl)_vEl.textContent='v133 · Sakura';
+  if(_vEl)_vEl.textContent='v134 · Sakura';
 }
 
 // ══════════════════════════════════════════════════════

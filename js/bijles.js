@@ -284,6 +284,12 @@ function _bjItemRow(l,it,st){
       <div class="m-pips">${masteryPips(m)}</div>
     </div>`;
 }
+function bjToggleStarHz(hz){
+  const st=_bjStore(); if(!st[hz]) return;
+  st[hz].star=!st[hz].star; save();
+  showToast(st[hz].star?'★ Belangrijk: komt vaker terug':'Niet meer gemarkeerd');
+  if(typeof renderVocab==='function') renderVocab();
+}
 function bjToggleStar(lid,iid){
   const l=_bjFind(lid), it=l&&l.items.find(i=>i.id===iid), st=_bjStore(); if(!it||!st[it.hz]) return;
   st[it.hz].star=!st[it.hz].star; save();
