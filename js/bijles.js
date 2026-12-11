@@ -871,18 +871,17 @@ function _bjTransform(w,roman){
   if(pi>=0){
     fam.forms.filter(f=>f.p&&f.p!==P&&BJ_PRON[f.p]).forEach(f=>opts.push({kind:'person',f}));
   }
-  // Verleden tijd alleen bij zinnen waar dat logisch klinkt: begint met een persoon of 'vandaag',
-  // geen vraag, geen naam of vaste uitdrukking (anders krijg je 'gisteren heette ik…')
-  const first=_bjCore(toks[0]).toLowerCase();
-  // Ook geen vaste kenmerken (lengte, haar, ogen, afkomst, familie, smaak): 'gisteren had ik blauwe ogen' klinkt raar
-  const fixed=/(نام|naam|خدا|khoda|هالند|holland|قد |ghad-|موی|moo-ye|چشم|cheshm|برار|braar|خوار|khuaar|خوش دارم|khosh darum|همیشه|hamesha)/i;
-  let pastOk=!/[?؟]\s*$/.test(text)&&(Object.values(BJ_PRON).some(p=>p[R]===first)||first===BJ_TODAY[R])&&!fixed.test(text);
-  // 'hebben' alleen bij tijd of werk (vandaag heb ik tijd → gisteren had ik tijd)
-  if(v.form.fam==='hebben'&&!/(وقت|wakht|کار|kaar)/i.test(text)) pastOk=false;
-  const tf=pastOk&&BJ_PAST[v.form.hz]&&_BJ_ALLFORMS.find(f=>f.hz===BJ_PAST[v.form.hz]);
+  // Verleden tijd: niet meer de hele zin omzetten, alleen het werkwoord zelf
+  const tf=BJ_PAST[v.form.hz]&&_BJ_ALLFORMS.find(f=>f.hz===BJ_PAST[v.form.hz]);
   if(!opts.length&&!tf) return null;
+  if(tf&&(!opts.length||Math.random()<0.5)){
+    const now=_bjFormLabel(v.form,roman,v.core), past=_bjFormLabel(tf,roman,v.core);
+    return {type:'type',loose:true,title:'Verleden tijd',
+      prompt:`Wat is de verleden tijd van <b>${now}</b> (${roman?'':v.form.tr+', '}${_bjEsc(v.form.nl)})?`,
+      w:{hz:past,nl:tf.nl,tr:''}};
+  }
   // Verleden tijd maken krijgt voorrang (de helft van de keren, of altijd als er geen persoon-wissel kan)
-  const o=tf&&(!opts.length||Math.random()<0.5)?{kind:'tense',f:tf}:opts[Math.floor(Math.random()*opts.length)];
+  const o=opts[Math.floor(Math.random()*opts.length)];
   const out=[...toks];
   const vtok=toks[vi], newVerb=_bjFormLabel(o.f,roman,v.core);
   out[vi]=vtok.replace(v.core,newVerb);

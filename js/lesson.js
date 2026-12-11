@@ -616,7 +616,7 @@ function rType(ex,body){
 
   body.innerHTML=`
     <div class="type-pill">⌨️ ${ex.title||'Actief ophalen'}</div>
-    <p style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:16px">${ex.hintBase?`Basiswoord: <b>${ex.hintBase}</b>`:'Typ het Afghaanse woord voor:'}</p>
+    <p style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:16px">${ex.prompt||(ex.hintBase?`Basiswoord: <b>${ex.hintBase}</b>`:'Typ het Afghaanse woord voor:')}</p>
     <div class="hz-card hz-card-compact">
       <span class="hz-nl" style="font-size:20px;font-weight:900;color:var(--ink);margin-bottom:4px">${w.nl}${tagBadgeHTML(wordTag(w))}</span>
       <span class="hz-dutch">${w.tr||''}</span>
