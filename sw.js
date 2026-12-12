@@ -1,4 +1,4 @@
-const CACHE = 'gulette-v135';
+const CACHE = 'gulette-v136';
 const LOCAL = [
   './',
   './index.html',

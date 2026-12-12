@@ -56,6 +56,7 @@ const WW_UITLEG={
 <p><b>Valkuil:</b> kleren dragen is <b>niet</b> <i>mi-zanum</i>, maar <i>mi-pushum</i>. Een bril zet je op (<i>mi-zanum</i>), kleren trek je aan (<i>mi-pushum</i>).</p>
 <p><b>Vormen:</b> <i>mi-zanum</i> ik · <i>mi-zani</i> jij · <i>mi-zana</i> hij/zij · <i>mi-zanem</i> wij.</p>`,
   dadan:`<p><b>De logica:</b> iets gaat <b>van jou naar een ander</b>. <i>pisa me-dum</i> = ik geef geld = ik betaal.</p>
+<p>Ook: <i>tarjih me-dum</i> = ik geef voorkeur = ik heb liever · <i>nazar me-dum</i> = ik geef mijn mening.</p>
 <p><b>Vormen:</b> <i>me-dum</i> ik · <i>me-di</i> jij · <i>me-da</i> hij/zij.</p>`,
   '':`<p><b>De logica:</b> deze hebben <b>geen hulpwerkwoord</b> nodig. Het werkwoord zelf zegt al wat je doet. Vaak zijn het de basisacties: eten, gaan, komen, zien, kopen, willen, weten, aantrekken.</p>
 <p><b>Herkennen:</b> het is één woord, meestal met <i>mi-</i> of <i>mu-</i> ervoor: <i>mi-khurum</i> (ik eet), <i>mubinum</i> (ik zie), <i>mi-kharum</i> (ik koop), <i>mi-pushum</i> (ik trek aan).</p>
@@ -122,6 +123,8 @@ const WW_RAW=[
   {id:'ww_tamrin',nl:'oefenen',say:'ik oefen',h:'kardan',core:['تمرین','tamrin','oefening']},
   {id:'ww_nega',nl:'kijken (naar)',say:'ik kijk',h:'kardan',core:['نگاه','nega','blik']},
   {id:'ww_suhbat',nl:'praten (een gesprek voeren)',say:'ik praat',h:'kardan',core:['صحبت','suhbat','gesprek'],note:'vergelijk: gap mi-zanum = kletsen'},
+  {id:'ww_pishnihad',nl:'voorstellen',say:'ik stel voor',h:'kardan',core:['پیشنهاد','pishnihad','voorstel']},
+  {id:'ww_entikhab',nl:'kiezen',say:'ik kies',h:'kardan',core:['انتخاب','entikhab','keuze']},
   {id:'ww_farq',nl:'uitmaken',say:'het maakt niet uit',h:'kardan',p:'3s',hf:['نمی‌کنه','nami-kuna','het doet niet'],core:['فرق','farq','verschil']},
   // woord + mi-shum (worden)
   {id:'ww_khwab',nl:'gaan slapen',say:'ik ga slapen',h:'shudan',core:['خواب','khwab','slaap']},
@@ -156,6 +159,8 @@ const WW_RAW=[
   // woord + me-dum (geven)
   {id:'ww_qadam',nl:'wandelen',say:'zij wandelen',h:'zadan',p:'3p',hf:['می‌زنن','mi-zanan','zij slaan'],core:['قدم','qadam','stap']},
   {id:'ww_zang',nl:'bellen',say:'ik bel',h:'zadan',core:['زنگ','zang','bel']},
+  {id:'ww_tarjih',nl:'liever hebben',say:'ik heb liever',h:'dadan',core:['ترجیح','tarjih','voorkeur']},
+  {id:'ww_nazar',nl:'je mening geven',say:'ik geef mijn mening',h:'dadan',core:['نظر','nazar','mening']},
   {id:'ww_pisa',nl:'betalen',say:'ik betaal',h:'dadan',core:['پیسه','pisa','geld']},
   // gewone werkwoorden (zonder hulpwerkwoord)
   {id:'ww_khastan',nl:'willen',say:'ik wil',hz:'می‌خایم',tr:'mi-khayum',fam:'willen'},

@@ -510,7 +510,7 @@ function renderProfile(){
   updateSkipListeningBtn();
   updateFontBtns();
   const _vEl=document.getElementById('app-version');
-  if(_vEl)_vEl.textContent='v135 · Sakura';
+  if(_vEl)_vEl.textContent='v136 · Sakura';
 }
 
 // ══════════════════════════════════════════════════════

@@ -1058,8 +1058,8 @@ Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
 Nodig hebben: ma ba … zaroorat darum · ook: lazim darum
 Nodig of willen? zaroorat darum / lazim darum = echt nodig (dokter, medicijn) · mi-khayum = graag willen (koffie, thee)
 Vervoegen: zaroorat darum (ik) · dari (jij) · daara (hij/zij) · darem (wij) · dared (u/jullie) · daran (zij)
-Beleefd vragen: lotfan ba ma kumak kuned! · lotfan jaldi kuned!
-Dringend = fawri · snel = jaldi · ziek = bimar · koorts = tab
+Beleefd vragen: lotfan ba ma kumak kuned! · zood sho! (schiet op)
+Dringend = fawri · snel = zood (nooit jaldi) · ziek = bimar · koorts = tab
 
 Let op: ook deze PDF was in Kabul-Dari (konen, daren, khane-tan aabad). In de app staat het in de vorm van je andere lessen (kuned, dared, khana aabaad). Pool (geld) staat er niet in: je hebt al pisa.
 
@@ -1070,7 +1070,7 @@ Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
     {id:'bl14_w2', section:'Nodig hebben', hz:'لازم دارم', tr:'lazim darum', nl:'Ik heb het echt nodig', note:'In de PDF: lazam darum'},
     {id:'bl14_w3', section:'Nodig hebben', hz:'کمک', tr:'kumak', nl:'Hulp'},
     {id:'bl14_w4', section:'Nodig hebben', hz:'فوری', tr:'fawri', nl:'Dringend / meteen'},
-    {id:'bl14_w5', section:'Nodig hebben', hz:'جلدی', tr:'jaldi', nl:'Snel'},
+    {id:'bl14_w5', section:'Nodig hebben', hz:'زود', tr:'zood', nl:'Snel', note:'Je docent: zood, nooit jaldi'},
     {id:'bl14_w6', section:'Nodig hebben', hz:'آب آشامیدنی', tr:'aab-e aashamidani', nl:'Drinkwater'},
     {id:'bl14_w7', section:'Nodig hebben', hz:'دوا', tr:'dawa', nl:'Medicijn'},
     {id:'bl14_w8', section:'Nodig hebben', hz:'داکتر', tr:'daktor', nl:'Dokter'},
@@ -1086,7 +1086,7 @@ Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
     {id:'bl14_w18', section:'Om hulp vragen', hz:'من به داکتر و دوا فوری ضرورت دارم', tr:'ma ba daktor wa dawa fawri zaroorat darum', nl:'Ik heb dringend een dokter en medicijnen nodig'},
     {id:'bl14_w19', section:'Om hulp vragen', hz:'ببخشید، چارجر موبایل دارید؟', tr:'bebakhshed, charger-e mobile dared?', nl:'Pardon, heeft u een telefoonoplader?'},
     {id:'bl14_w20', section:'Om hulp vragen', hz:'موبایل من چارج نداره', tr:'mobile-e ma charge nadara', nl:'Mijn telefoon is leeg'},
-    {id:'bl14_w21', section:'Om hulp vragen', hz:'لطفاً جلدی کنید!', tr:'lotfan jaldi kuned!', nl:'Schiet alstublieft op!'},
+    {id:'bl14_w21', section:'Om hulp vragen', hz:'لطفاً زود شو!', tr:'lotfan zood sho!', nl:'Schiet alstublieft op!'},
     {id:'bl14_w22', section:'Om hulp vragen', hz:'ببخشید، پسورد وایفای شما چی استه؟', tr:'bebakhshed, password-e WiFi-e shuma che asta?', nl:'Pardon, wat is uw wifi-wachtwoord?'},
     {id:'bl14_w23', section:'Om hulp vragen', hz:'من خیلی بیمار استم، لطفاً مرا به شفاخانه ببرید', tr:'ma kheili bimar astum, lotfan ma ra ba shafa-khana bebured', nl:'Ik ben erg ziek, breng me alstublieft naar het ziekenhuis', note:'In de PDF: be-baren — vraag na'},
     {id:'bl14_w24', section:'Om hulp vragen', hz:'خیلی به من کمک کدید', tr:'kheili ba ma kumak kadid', nl:'U heeft me heel erg geholpen', note:'In de PDF: komak kaddeshen'},
@@ -1094,7 +1094,7 @@ Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
     {id:'bl14_w26', section:'Zinnen verbinden', hz:'من به آب و غذا فوری ضرورت دارم', tr:'ma ba aab wa ghaza fawri zaroorat darum', nl:'Ik heb dringend water en eten nodig'},
     {id:'bl14_w27', section:'Zinnen verbinden', hz:'من به کمک ضرورت دارم، اما وقت خیلی کم استه', tr:'ma ba kumak zaroorat darum, amma wakht kheili kam asta', nl:'Ik heb hulp nodig, maar er is weinig tijd'},
     {id:'bl14_w28', section:'Zinnen verbinden', hz:'من به دوا ضرورت دارم چونکه خیلی بیمار استم', tr:'ma ba dawa zaroorat darum chun-ki kheili bimar astum', nl:'Ik heb medicijnen nodig omdat ik erg ziek ben'},
-    {id:'bl14_w29', section:'Zinnen verbinden', hz:'این قضیه فوری استه، پس لطفاً جلدی کنید', tr:'in qaziya fawri asta, pas lotfan jaldi kuned', nl:'Dit is dringend, dus schiet alstublieft op'},
+    {id:'bl14_w29', section:'Zinnen verbinden', hz:'این قضیه فوری استه، پس لطفاً زود شو', tr:'in qaziya fawri asta, pas lotfan zood sho', nl:'Dit is dringend, dus schiet alstublieft op'},
     {id:'bl14_w30', section:'Gesprek', hz:'خیریت استه؟ چی شده؟', tr:'khairiyat asta? che shuda?', nl:'Is alles goed? Wat is er gebeurd?'},
     {id:'bl14_w31', section:'Gesprek', hz:'مو فوری تکسی می‌گیریم', tr:'mo fawri taxi mi-girem', nl:'We nemen meteen een taxi'},
     {id:'bl14_w32', section:'Gesprek', hz:'آری، به چشم! اینجا چارجر استه', tr:'aree, ba chashm! inja charger asta', nl:'Ja, natuurlijk! Hier is een oplader'},
@@ -1276,6 +1276,60 @@ Huiswerk: beantwoord de vijf huiswerkvragen hardop.`,
     {id:'bl17_w33', section:'Gesprek', hz:'آب و چای گرم بخور، رست کو!', tr:'aab wa chai-ye garm bukhur, rest ku!', nl:'Drink water en warme thee en rust uit!'},
     {id:'bl17_w34', section:'Gesprek', hz:'شما را که می‌بینم خیلی دلگرم می‌شم', tr:'shuma ra ki mi-binum kheili dil-garam mi-shum', nl:'Als ik u zie, voel ik me meteen beter'}
   ]
+},
+{
+  id:'bl18',
+  title:'Les 18: mening en voorstellen',
+  date:'2026-12-12',
+  notes:`Je mening geven, zeggen wat je liever hebt, het (on)eens zijn en iets voorstellen.
+
+Mening: ba nazar-e ma … (volgens mij) · fekr mukunum ki … (ik denk dat)
+Liever: ma tarjih me-dum (ik heb liever) — net als pisa me-dum: tarjih + me-dum
+Eens of oneens: ma muwafiq astum / ma muwafiq nestum · daqiqan! (precies!)
+Voorstellen: chetor asta ki … ? (zullen we …?) · behtar asta ki … (laten we …) · pishnihad mukunum (ik stel voor)
+Na een voorstel komt de be-vorm: chetor asta ki farda ba bazar berem?
+
+Van je docent: in roza (tegenwoordig) · entikhab (kiezen) · zood sho (schiet op — nooit jaldi) · be-noshem (laten we drinken) · nazdik (niet kardik) · mi-khayum bazar be-rum
+
+Huiswerk: beantwoord de vijf huiswerkvragen.`,
+  items:[
+    {id:'bl18_w0', section:'Mening', hz:'به نظر من', tr:'ba nazar-e ma', nl:'Volgens mij / naar mijn mening'},
+    {id:'bl18_w1', section:'Mening', hz:'نظر', tr:'nazar', nl:'Mening'},
+    {id:'bl18_w2', section:'Mening', hz:'فکر می‌کنم که …', tr:'fekr mukunum ki …', nl:'Ik denk dat …'},
+    {id:'bl18_w3', section:'Mening', hz:'بهتر استه که …', tr:'behtar asta ki …', nl:'Het is beter om … / laten we …'},
+    {id:'bl18_w4', section:'Mening', hz:'چطور استه که …؟', tr:'chetor asta ki …?', nl:'Zullen we …? / wat als we …?'},
+    {id:'bl18_w5', section:'Mening', hz:'من ترجیح می‌دم', tr:'ma tarjih me-dum', nl:'Ik heb liever / ik kies liever'},
+    {id:'bl18_w6', section:'Mening', hz:'من موافق استم', tr:'ma muwafiq astum', nl:'Ik ben het ermee eens'},
+    {id:'bl18_w7', section:'Mening', hz:'من موافق نیستم', tr:'ma muwafiq nestum', nl:'Ik ben het er niet mee eens', note:'In de PDF: zaroor muwafiq nestum'},
+    {id:'bl18_w8', section:'Mening', hz:'دقیقاً!', tr:'daqiqan!', nl:'Precies zo!'},
+    {id:'bl18_w9', section:'Mening', hz:'شاید', tr:'shayad', nl:'Misschien'},
+    {id:'bl18_w10', section:'Mening', hz:'احتمالاً', tr:'ehtimalan', nl:'Waarschijnlijk'},
+    {id:'bl18_w11', section:'Mening', hz:'پیشنهاد', tr:'pishnihad', nl:'Voorstel'},
+    {id:'bl18_w12', section:'Mening', hz:'پیشنهاد می‌کنم', tr:'pishnihad mukunum', nl:'Ik stel voor'},
+    {id:'bl18_w13', section:'Mening', hz:'انتخاب', tr:'entikhab', nl:'Keuze / kiezen', note:'Je docent: entikhab = choose'},
+    {id:'bl18_w14', section:'Mening', hz:'انتخاب خوب', tr:'entikhab-e khub', nl:'Een goede keuze'},
+    {id:'bl18_w15', section:'Mening', hz:'فکر عالی!', tr:'fekr-e aali!', nl:'Goed idee!'},
+    {id:'bl18_w16', section:'Mening', hz:'نظر دیگه', tr:'nazar-e diga', nl:'Een andere mening'},
+    {id:'bl18_w17', section:'Mening', hz:'این روزا', tr:'in roza', nl:'Tegenwoordig / deze dagen', note:'Je docent: these days = en ruza'},
+    {id:'bl18_w18', section:'Mening', hz:'زود شو!', tr:'zood sho!', nl:'Schiet op!', note:'Je docent: hurry up = zood sho (nooit jaldi)'},
+    {id:'bl18_w19', section:'Zinnen', hz:'به نظر من، این لباس خیلی مقبول‌تر استه', tr:'ba nazar-e ma, in lebas kheili maqbool-tar asta', nl:'Volgens mij is deze jurk veel mooier'},
+    {id:'bl18_w20', section:'Zinnen', hz:'من فکر می‌کنم که امروز هوا خیلی خوشگوار استه', tr:'ma fekr mukunum ki emrooz hawa kheili khosh-gawar asta', nl:'Ik denk dat het weer vandaag heel mooi is', note:'Je docent: I think that the weather is very nice'},
+    {id:'bl18_w21', section:'Zinnen', hz:'چطور استه که آخر هفته به پارک بریم؟', tr:'chetor asta ki aakhir-e hafta ba park berem?', nl:'Zullen we dit weekend naar het park gaan?'},
+    {id:'bl18_w22', section:'Zinnen', hz:'من ترجیح می‌دم که چای سبز بنوشیم', tr:'ma tarjih me-dum ki chai-ye sabz be-noshem', nl:'Laten we liever groene thee drinken', note:'Je docent: be-noshem (niet be-khoshim)'},
+    {id:'bl18_w23', section:'Zinnen', hz:'من موافق استم، اما لازم نیست که امروز بریم', tr:'ma muwafiq astum, amma lazim nest ki emrooz berem', nl:'Ik ben het ermee eens, maar we hoeven niet vandaag te gaan', note:'In de PDF: zaroor nesta — je docent markeerde zaroor rood'},
+    {id:'bl18_w24', section:'Zinnen', hz:'بهتر استه که پیشین همراه فامیل هماهنگ شیم', tr:'behtar asta ki peshin hamra-ye faamil ham-aahang shem', nl:'Laten we in de middag met de familie afstemmen'},
+    {id:'bl18_w25', section:'Zinnen', hz:'این فکر عالی استه! همه او را خوش دارن', tr:'in fekr-e aali asta! hama oo ra khosh daran', nl:'Wat een goed idee! Iedereen zal het leuk vinden'},
+    {id:'bl18_w26', section:'Zinnen', hz:'ببخشید، اما من نظر دیگه دارم', tr:'bebakhshed, amma ma nazar-e diga darum', nl:'Sorry, maar ik denk er anders over'},
+    {id:'bl18_w27', section:'Zinnen', hz:'پیشنهاد شما خیلی خوب بود', tr:'pishnihad-e shuma kheili khub bud', nl:'Uw voorstel was heel goed'},
+    {id:'bl18_w28', section:'Zinnen', hz:'می‌خایم بازار بروم', tr:'mi-khayum bazar be-rum', nl:'Ik wil naar de markt', note:'Je docent: mi khayoom bazar burum'},
+    {id:'bl18_w29', section:'Zinnen', hz:'چطور استه که فردا به بازار بریم؟', tr:'chetor asta ki farda ba bazar berem?', nl:'Zullen we morgen naar de markt gaan?'},
+    {id:'bl18_w30', section:'Zinnen verbinden', hz:'به نظر من این کافی نزدیک استه و قهوه‌اش خیلی خوشمزه استه', tr:'ba nazar-e ma in cafe nazdik asta wa qahwa-ash kheili khosh-maza asta', nl:'Volgens mij is dit café dichtbij en is de koffie er heel lekker'},
+    {id:'bl18_w31', section:'Zinnen verbinden', hz:'من این انتخاب را ترجیح می‌دم چونکه خیلی ارزان‌تر استه', tr:'ma in entikhab ra tarjih me-dum chun-ki kheili arzan-tar asta', nl:'Ik kies hier liever voor, want het is veel goedkoper'},
+    {id:'bl18_w32', section:'Gesprek', hz:'به نظر تو، چای بپزیم یا قهوه؟', tr:'ba nazar-e tu, chai bepazem ya qahwa?', nl:'Wat denk jij, zullen we thee of koffie zetten?'},
+    {id:'bl18_w33', section:'Gesprek', hz:'چای سبز بهترین انتخاب استه چونکه همه او را خوش دارن', tr:'chai-ye sabz behtarin entikhab asta chun-ki hama oo ra khosh daran', nl:'Groene thee is de beste keuze, want iedereen vindt het lekker'},
+    {id:'bl18_w34', section:'Gesprek', hz:'چطور استه که شیرینی هم بخریم؟', tr:'chetor asta ki shirini ham bekharem?', nl:'Zullen we ook iets zoets kopen?'},
+    {id:'bl18_w35', section:'Gesprek', hz:'من ترجیح می‌دم که از دکان نزدیک بقلوا بخریم', tr:'ma tarjih me-dum ki az dukan-e nazdik baqlawa bekharem', nl:'Ik koop liever baklava bij de winkel dichtbij'}
+  ]
 }
 ];
 
@@ -1407,5 +1461,12 @@ const BIJLES_QUESTIONS={
     {id:'bl17_q2', q:'به فامیل یا دوست یک گپ دلگرمی بگو', qtr:'ba faamil ya dost yak gap-e dil-garami bugo', nl:'Zeg iets bemoedigends tegen familie of een vriend', expect:['باشه'], ex:'dil-et jam basha! zahmat-et be-fayda nami-ra, khoda mehrabaan asta!', exhz:'دلت جم باشه! زحمتت بی‌فایده نمی‌ره، خدا مهربان استه!'},
     {id:'bl17_q3', q:'احساس کردن را برای من، تو و او بگو', qtr:'ehsaas kardan ra baraye ma, tu wa oo bugo', nl:'Vervoeg ehsaas mukunum voor ik, jij en hij of zij', expect:['می\u200cکنم','می\u200cکنی','می\u200cکنه'], ex:'ma ehsaas mukunum, tu ehsaas mukuni, oo ehsaas mukuna', exhz:'من احساس می‌کنم، تو احساس می‌کنی، او احساس می‌کنه'},
     {id:'bl17_q4', q:'در باره درس دری خود یک گپ با انگیزه بگو', qtr:'da bara-ye dars-e Dari-ye khud yak gap-e ba-angeza bugo', nl:'Zeg iets motiverends over jouw doel met Dari', expect:['استم','می\u200cخایم'], ex:'ma kheili ba-angeza astum, mi-khayum ba faamil gap bezanum. khoda mehrabaan asta!', exhz:'من خیلی با انگیزه استم، می‌خایم به فامیل گپ بزنم. خدا مهربان استه!'}
+  ],
+  bl18:[
+    {id:'bl18_q0', q:'به نظر تو این چای چطور استه؟', qtr:'ba nazar-e tu in chai chetor asta?', nl:'Wat vind jij van deze thee? (begin met ba nazar-e ma)', expect:['استه'], ex:'ba nazar-e ma, in chai kheili behtar asta', exhz:'به نظر من، این چای خیلی بهتر استه'},
+    {id:'bl18_q1', q:'فردا چه کنیم؟', qtr:'farda che kunem?', nl:'Doe een voorstel om morgen naar de markt te gaan (chetor asta ki)', expect:['بریم'], ex:'chetor asta ki farda ba bazar berem?', exhz:'چطور استه که فردا به بازار بریم؟'},
+    {id:'bl18_q2', q:'من ترجیح می‌دم که امروز دَ خانه رست کنیم چونکه خیلی مانده استم', qtr:'ma tarjih me-dum ki emrooz da khana rest kunem chun-ki kheili manda astum', nl:'Wat betekent deze zin? Vertaal hem naar het Nederlands', expect:['می\u200cدم'], ex:'Ik blijf vandaag liever thuis uitrusten, want ik ben heel moe', exhz:'Ik blijf vandaag liever thuis uitrusten, want ik ben heel moe'},
+    {id:'bl18_q3', q:'این کافی خیلی قیمتی استه + به کافی دیگه می‌ریم', qtr:'in cafe kheili qimati asta + ba cafe-ye diga murem', nl:'Maak er één zin van met pas', expect:['می\u200cریم'], ex:'in cafe kheili qimati asta, pas ba cafe-ye diga murem', exhz:'این کافی خیلی قیمتی استه، پس به کافی دیگه می‌ریم'},
+    {id:'bl18_q4', q:'خوشو یک چیز را انتخاب کد. تو چه می‌گی؟', qtr:'khoshoo yak chiz ra entikhab kad. tu che mugi?', nl:'Je schoonmoeder heeft iets gekozen. Zeg beleefd dat je het met haar eens bent', expect:['استه'], ex:'bale, daqiqan! in fekr-e kheili aali asta!', exhz:'بلی، دقیقاً! این فکر خیلی عالی استه!'}
   ]
 };
