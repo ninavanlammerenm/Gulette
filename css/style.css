@@ -27,7 +27,7 @@ body{font-family:'Nunito',sans-serif;background:#FFFAF7;display:flex;justify-con
 #app{width:100%;max-width:var(--app-max-w);height:100vh;height:100dvh;background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column}
 
 /* SCREENS */
-.screen{display:none!important;flex-direction:column;flex:1;min-height:0;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));animation:fadeUp .28s cubic-bezier(.4,0,.2,1);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.screen{display:none!important;flex-direction:column;flex:1;min-height:0;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 #screen-lesson{padding-bottom:0;}
 .screen.active{display:flex!important}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -934,3 +934,18 @@ body.dark-mode .drill-card{background:#352820;border-color:#4A3028}
 .wc.wc-long{flex-wrap:wrap}
 .wc.wc-long .wc-hz{font-size:20px;flex:1 1 100%;min-width:0}
 .wc.wc-long .wc-info{flex:1;min-width:0}
+
+/* Vloeiende overgangen tussen schermen */
+.screen.scr-fade{animation:scrFade .32s cubic-bezier(.22,.8,.3,1) both}
+.screen.scr-from-right{animation:scrRight .36s cubic-bezier(.22,.8,.3,1) both}
+.screen.scr-from-left{animation:scrLeft .36s cubic-bezier(.22,.8,.3,1) both}
+.screen.scr-rise{animation:scrRise .38s cubic-bezier(.22,.8,.3,1) both}
+.sub-in-right{animation:scrRight .32s cubic-bezier(.22,.8,.3,1) both}
+.sub-in-left{animation:scrLeft .32s cubic-bezier(.22,.8,.3,1) both}
+@keyframes scrFade{from{opacity:0}to{opacity:1}}
+@keyframes scrRight{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes scrLeft{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes scrRise{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.l-body>*{animation:scrFade .25s ease both}
+.bj-insights-short{padding:10px 14px}
+@media (prefers-reduced-motion:reduce){.screen,.sub-in-right,.sub-in-left,.l-body>*{animation:none!important}}

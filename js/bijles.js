@@ -253,8 +253,8 @@ function renderBijles(){
     </div>`;}).join('');
 }
 
-function bjOpenLesson(id){ _bjOpen=id; _bjTab='words'; renderBijles(); document.getElementById('screen-bijles').scrollTop=0; }
-function bjBack(){ _bjOpen=null; renderBijles(); const sc=document.getElementById('screen-bijles'); if(sc) sc.scrollTop=0; }
+function bjOpenLesson(id){ _bjOpen=id; _bjTab='words'; renderBijles(); document.getElementById('screen-bijles').scrollTop=0; animIn(document.getElementById('bj-content'),'right'); }
+function bjBack(){ _bjOpen=null; renderBijles(); const sc=document.getElementById('screen-bijles'); if(sc) sc.scrollTop=0; animIn(document.getElementById('bj-content'),'left'); }
 // Tik op de Bijles-knop onderin: altijd terug naar het bijles-overzicht
 function bjTabTap(btn){ _bjOpen=null; navTo('bijles',btn); const sc=document.getElementById('screen-bijles'); if(sc) sc.scrollTop=0; }
 function bjSetTab(t){ _bjTab=t; renderBijles(); }
@@ -830,10 +830,10 @@ function _bjInsightsCard(){
   const ins=_bjInsights();
   if(!ins.lines.length) return '';
   const weak=ins.hard||_bjWeakFams().size;
-  return `<div class="bj-insights">
-    <div class="bj-notes-lbl">Hoe gaat het?</div>
-    ${ins.lines.map(l=>`<div class="bj-ins-line">${l}</div>`).join('')}
-    ${weak?`<button class="bj-link-btn" style="margin:6px 0 0;text-align:left;padding:0" onclick="bjStartWeak()">Oefen je zwakke punten →</button>`:''}
+  // Kort: alleen het belangrijkste punt
+  return `<div class="bj-insights bj-insights-short">
+    <div class="bj-ins-line">${ins.lines[0]}</div>
+    ${weak?`<button class="bj-link-btn" style="margin:4px 0 0;text-align:left;padding:0" onclick="bjStartWeak()">Oefen je zwakke punten →</button>`:''}
   </div>`;
 }
 // Gerichte sessie: moeilijkste items + zinnen met werkwoorden die je verwart

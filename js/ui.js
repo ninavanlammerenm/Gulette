@@ -9,10 +9,27 @@ function tagBadgeHTML(tag){
 // ══════════════════════════════════════════════════════
 // NAV
 // ══════════════════════════════════════════════════════
+// Overgangen: tabs schuiven links/rechts (volgens de volgorde onderin), andere schermen faden in
+let _curScreen=null;
 const showScreen = id => {
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('screen-'+id).classList.add('active');
+  const el=document.getElementById('screen-'+id);
+  if(!el) return;
+  const order=typeof _NAV!=='undefined'?_NAV:[];
+  const a=order.indexOf(_curScreen), b=order.indexOf(id);
+  let anim='scr-fade';
+  if(a>=0&&b>=0&&a!==b) anim=b>a?'scr-from-right':'scr-from-left';
+  else if(id==='lesson'||id==='result'||id==='grammar-lesson') anim='scr-rise';
+  document.querySelectorAll('.screen').forEach(s=>{ s.classList.remove('active','scr-fade','scr-from-right','scr-from-left','scr-rise'); });
+  el.classList.add('active',anim);
+  _curScreen=id;
 };
+// Binnen een scherm (bijv. bijles-overzicht ↔ les): inhoud zacht laten inschuiven
+function animIn(el,dir){
+  if(!el) return;
+  el.classList.remove('sub-in-right','sub-in-left');
+  void el.offsetWidth;
+  el.classList.add(dir==='left'?'sub-in-left':'sub-in-right');
+}
 
 function navTo(id, btn) {
   _BJ_HZ=new Set();
@@ -510,7 +527,7 @@ function renderProfile(){
   updateSkipListeningBtn();
   updateFontBtns();
   const _vEl=document.getElementById('app-version');
-  if(_vEl)_vEl.textContent='v136 · Sakura';
+  if(_vEl)_vEl.textContent='v137 · Sakura';
 }
 
 // ══════════════════════════════════════════════════════
