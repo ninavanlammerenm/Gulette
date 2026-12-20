@@ -36,7 +36,8 @@ function navTo(id, btn) {
   _BJ_ALIAS={};document.body.classList.remove('bj-roman-ex');
   showScreen(id);
   document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
-  btn.classList.add('on');
+  // Geen knop meegegeven (bijv. een bijles openen vanaf Thuis): Thuis blijft gemarkeerd
+  (btn||document.querySelectorAll('.nb')[Math.max(0,_NAV.indexOf(id))]).classList.add('on');
   if(id==='review')  renderVocab();
   if(id==='profile') renderProfile();
   if(id==='home')    renderHome();
@@ -49,7 +50,7 @@ function goHome(){
   // Na een bijles-sessie (klaar of gestopt) terug naar de Bijles-tab i.p.v. Thuis
   const _act=document.querySelector('.screen.active');
   if(CL&&(CL.id==='_bijles'||CL.id==='_ww')&&_act&&['screen-lesson','screen-result'].includes(_act.id)){
-    const tab=CL.id==='_ww'?'verbs':'bijles';
+    const tab=CL.id==='_ww'?'verbs':(typeof _bjOpen!=='undefined'&&_bjOpen?'bijles':'home');
     CL=null;
     document.getElementById('bnav').style.display='flex';
     navTo(tab,document.querySelectorAll('.nb')[_NAV.indexOf(tab)]);
@@ -58,7 +59,7 @@ function goHome(){
   _BJ_HZ=new Set();
   _BJ_ALIAS={};document.body.classList.remove('bj-roman-ex');
   // Thuis = je bijles
-  const tab=CL&&CL.id==='_ww'?'verbs':'bijles';
+  const tab=CL&&CL.id==='_ww'?'verbs':'home';
   CL=null;
   document.getElementById('bnav').style.display='flex';
   navTo(tab,document.querySelectorAll('.nb')[_NAV.indexOf(tab)]);
@@ -106,6 +107,9 @@ function startApp(){
 // HOME
 // ══════════════════════════════════════════════════════
 function renderHome(){
+  // Thuis toont nu je bijlessen in de stijl van de oude cursus (zie renderBjHome in bijles.js).
+  // De oude cursus-weergave hieronder wordt niet meer gebruikt, maar staat er nog.
+  if(typeof renderBjHome==='function') return renderBjHome();
   const _n=document.createElement('span');_n.textContent=S.name;
   document.getElementById('hdr-name').innerHTML='Salam, <em>'+_n.innerHTML+'</em>';
   document.getElementById('chip-streak').textContent=S.streak;
@@ -525,7 +529,7 @@ function renderProfile(){
   updateSkipListeningBtn();
   updateFontBtns();
   const _vEl=document.getElementById('app-version');
-  if(_vEl)_vEl.textContent='v139 · Sakura';
+  if(_vEl)_vEl.textContent='v140 · Sakura';
 }
 
 // ══════════════════════════════════════════════════════

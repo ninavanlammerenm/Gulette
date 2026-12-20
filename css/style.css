@@ -949,3 +949,11 @@ body.dark-mode .drill-card{background:#352820;border-color:#4A3028}
 .l-body>*{animation:scrFade .25s ease both}
 .bj-insights-short{padding:10px 14px}
 @media (prefers-reduced-motion:reduce){.screen,.sub-in-right,.sub-in-left,.l-body>*{animation:none!important}}
+
+.les-num{font-size:8.5px;font-weight:900;color:var(--ink-l);text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px}
+.les-card.active .les-num{color:rgba(255,255,255,.8)}
+.les-card{width:80px}
+.bj-home-settings summary{cursor:pointer;font-size:13px;font-weight:900;color:var(--ink);list-style:none;padding:2px 0}
+.bj-home-settings summary::-webkit-details-marker{display:none}
+.bj-home-settings details[open] summary{margin-bottom:10px}
+#test-banner .bj-insights,#test-banner .bj-prep{margin:0 14px 12px}

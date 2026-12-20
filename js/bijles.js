@@ -196,6 +196,9 @@ function _bjPickDue(keys,max){
 function _bjBar(n,t){ const p=t?Math.round(n/t*100):0; return `<div class="bj-bar"><div class="bj-bar-fill" style="width:${p}%"></div></div>`; }
 
 function renderBijles(){
+  // Staat Thuis open (bijv. na een instelling wijzigen)? Dan Thuis bijwerken
+  const _home=document.getElementById('screen-home');
+  if(_home&&_home.classList.contains('active')&&typeof renderBjHome==='function') return renderBjHome();
   seedBijles();
   const wrap=document.getElementById('bj-content');
   if(!wrap) return;
@@ -253,8 +256,14 @@ function renderBijles(){
     </div>`;}).join('');
 }
 
-function bjOpenLesson(id){ _bjOpen=id; _bjTab='words'; renderBijles(); document.getElementById('screen-bijles').scrollTop=0; animIn(document.getElementById('bj-content'),'right'); }
-function bjBack(){ _bjOpen=null; renderBijles(); const sc=document.getElementById('screen-bijles'); if(sc) sc.scrollTop=0; animIn(document.getElementById('bj-content'),'left'); }
+function bjOpenLesson(id){
+  _bjOpen=id; _bjTab='words';
+  if(!document.getElementById('screen-bijles').classList.contains('active')) navTo('bijles');
+  else renderBijles();
+  document.getElementById('screen-bijles').scrollTop=0; animIn(document.getElementById('bj-content'),'right');
+}
+// Terug uit een les: naar Thuis (daar staan nu je bijlessen)
+function bjBack(){ _bjOpen=null; navTo('home',document.querySelector('.nb')); }
 // Tik op de Bijles-knop onderin: altijd terug naar het bijles-overzicht
 function bjTabTap(btn){ _bjOpen=null; navTo('bijles',btn); const sc=document.getElementById('screen-bijles'); if(sc) sc.scrollTop=0; }
 function bjSetTab(t){ _bjTab=t; renderBijles(); }
@@ -588,6 +597,83 @@ function bjStartReview(lessonId){
   bjStartSession([...new Set(keys)],l?(l.title||'Bijles'):'Bijles-herhaling',{questions:_bjPickQuestions(lessons,1),comp});
 }
 function bjPractice(lessonId){ bjStartReview(lessonId); }
+
+// ══════════════════════════════════════════════════════
+// THUIS — bijlessen in de stijl van de oude cursus (kop, week, herhaling, lestegels)
+// ══════════════════════════════════════════════════════
+const BJ_ICONS=[[/apotheek/i,'💊'],[/kennis|groet|eerste/i,'👋'],[/uiterlijk/i,'🧑'],[/tijd|dagen|planning/i,'🕐'],[/routine/i,'☀️'],[/thuis|kamer/i,'🏠'],
+  [/spullen|zoeken/i,'🔍'],[/(^|\s)eten|smaak/i,'🍲'],[/caf|thee/i,'☕'],[/kleding/i,'👗'],[/weer|seizoen|vervoer/i,'🌦️'],[/plannen|afspra/i,'📅'],
+  [/gewoonte|hoe vaak/i,'🔁'],[/dringend|nodig/i,'🆘'],[/karakter/i,'💗'],[/vergelijk/i,'⚖️'],[/gevoel|motivatie/i,'😊'],[/mening|voorstel/i,'💬'],
+  [/apotheek|moeten/i,'💊']];
+function _bjIcon(l){ const t=l.title||''; const m=BJ_ICONS.find(([r])=>r.test(t)); return m?m[1]:'📝'; }
+function renderBjHome(){
+  seedBijles();
+  const _n=document.createElement('span');_n.textContent=S.name||'';
+  document.getElementById('hdr-name').innerHTML='Salam, <em>'+_n.innerHTML+'</em>';
+  document.getElementById('chip-streak').textContent=S.streak||0;
+  document.getElementById('chip-xp').textContent=S.xp||0;
+  document.getElementById('xp-fill').style.width=getLevelPct(S.xp||0)+'%';
+  document.getElementById('xp-l').textContent=(S.xp||0)+' XP';
+  document.getElementById('xp-r').textContent='Level '+getLevel(S.xp||0);
+  // Week
+  const todayDay=new Date().getDay(), todayIdx=todayDay===0?6:todayDay-1, wa=S.weekActivity||[];
+  const dots=document.getElementById('week-dots'); dots.innerHTML=''; let act=0;
+  for(let i=0;i<7;i++){ const a=wa.includes(i); if(a)act++; const d=document.createElement('div'); d.className='week-dot'+(a?' active':'')+(i===todayIdx?' today':''); dots.appendChild(d); }
+  document.getElementById('sc-sub').textContent=`${act} van 7`;
+  // Herhaling
+  const all=_bjLessonsOrdered();
+  const due=_bjDueKeys(all).length, nw=Math.min(_bjNewPerSession(due),_bjNewCandidates(all).length);
+  const starN=Object.values(_bjStore()).filter(v=>v&&v.star&&v.intro&&v.starDay!==_starToday()).length;
+  const active=due||nw||starN;
+  const hero=document.getElementById('review-hero');
+  hero.className='review-hero'+(active?'':' done');
+  hero.onclick=()=>active?bjStartReview():showToast('Alles herhaald — kom later terug');
+  hero.innerHTML=`<div class="rh-deco">📝</div><div class="rh-title">Bijles-herhaling</div>
+    <div class="rh-count">${due}</div><div class="rh-label">te herhalen${nw?` · ${nw} nieuw`:''}</div>
+    <div class="rh-btn">${active?'Begin →':'Alles herhaald ✓'}</div>`;
+  const tb=document.getElementById('test-banner'); if(tb) tb.innerHTML=(_bjLessonSoon()?_bjPrepCard():'')+_bjInsightsCard();
+  // Lestegels, per blok van 5 bijlessen
+  const cw=document.getElementById('chapters-wrap');
+  const newest=all.length?all[all.length-1].id:null;
+  let html='';
+  for(let b=0;b<all.length;b+=5){
+    const block=all.slice(b,b+5);
+    let known=0,totalW=0;
+    const tiles=block.map((l,k)=>{
+      const s=_bjLessonStats(l); known+=s.mk; totalW+=l.items.length;
+      const state=s.mastered?'done':(l.id===newest?'active':'');
+      const name=_bjEsc((l.title||'Bijles').replace(/^Les\s*\d+\s*:\s*/i,''));
+      return `<div class="les-card ${state}" onclick="bjOpenLesson('${l.id}')">
+        ${s.mastered?'<div class="les-check">✓</div>':''}
+        <div class="les-icon">${_bjIcon(l)}</div>
+        <div class="les-num">Les ${b+k+1}</div>
+        <div class="les-name">${name}</div>
+      </div>`;
+    }).join('');
+    html+=`<div class="ch-card">
+      <div class="ch-card-top">
+        <span class="ch-card-icon">📚</span>
+        <span class="ch-card-title">Blok ${b/5+1} · les ${b+1}–${b+block.length}</span>
+        <span class="ch-card-badge">${known}/${totalW}</span>
+      </div>
+      <div class="ch-lessons-row">${tiles}</div>
+    </div>`;
+  }
+  html+=`<div class="ch-card bj-home-settings">
+      <details><summary>⚙️ Instellingen bijles</summary>
+        ${_bjScriptBar()}
+        <div class="bj-daily-row"><span>Oefenen in</span><span style="display:flex;gap:6px">
+          <button class="fc${_bjPracticeScript()==='dari'?' on':''}" onclick="bjSetPracticeScript('dari')">دری Dari</button>
+          <button class="fc${_bjPracticeScript()==='roman'?' on':''}" onclick="bjSetPracticeScript('roman')">Roman</button></span></div>
+        ${_bjDayRow()}
+        ${_bjLessonSoon()?'':_bjPrepCard()}
+      </details>
+    </div>
+    <button class="btn-home" style="margin:4px 14px 14px;width:calc(100% - 28px)" onclick="bjEditLesson()">+ Nieuwe bijles</button>`;
+  cw.innerHTML=html;
+  // Nieuwste les in beeld schuiven
+  setTimeout(()=>{ const a=cw.querySelector('.les-card.active'); if(a) a.scrollIntoView({block:'nearest',inline:'center'}); },60);
+}
 
 // ── Vergelijken: -tar / -tarin erachter plakken (geen losse woorden om te leren) ──
 const BJ_ADJ=[

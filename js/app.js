@@ -3,7 +3,7 @@
 // ══════════════════════════════════════════════════════
 // ── Swipe-navigatie tussen tabs ──
 let _txStart=0,_tyStart=0;
-const _NAV=['bijles','review','verbs','profile'];
+const _NAV=['home','review','verbs','profile'];
 document.addEventListener('touchstart',e=>{
   _txStart=e.touches[0].clientX;
   _tyStart=e.touches[0].clientY;
@@ -16,12 +16,12 @@ document.addEventListener('touchend',e=>{
   const active=document.querySelector('.screen.active');
   if(!active)return;
   const activeId=active.id.replace('screen-','');
-  if(!_NAV.includes(activeId))return;
   const dx=e.changedTouches[0].clientX-_txStart;
   const dy=e.changedTouches[0].clientY-_tyStart;
   if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.65)return;
-  // In een bijles: naar rechts vegen = terug naar het bijles-overzicht
-  if(activeId==='bijles'&&dx>0&&typeof _bjOpen!=='undefined'&&_bjOpen){ bjBack(); return; }
+  // In een bijles: naar rechts vegen = terug naar Thuis
+  if(activeId==='bijles'&&dx>0){ bjBack(); return; }
+  if(!_NAV.includes(activeId))return;
   const cur=_NAV.indexOf(activeId);
   const next=dx<0?Math.min(cur+1,_NAV.length-1):Math.max(cur-1,0);
   if(next===cur)return;
@@ -235,7 +235,7 @@ try{
   if(S.name){
     document.getElementById('bnav').style.display='flex';
     // De app opent op je bijles (de gewone cursus staat niet meer in beeld)
-    navTo('bijles',document.querySelector('.nb'));
+    navTo('home',document.querySelector('.nb'));
     scheduleReminder();
   }else{
     document.getElementById('bnav').style.display='none';
