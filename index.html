@@ -144,7 +144,7 @@
       </div>
       <button class="btn-quiz" onclick="startQuickTest()">Test</button>
     </div>
-    <div id="drill-cards" class="drill-cards"></div>
+    <div id="drill-cards" class="drill-cards" style="display:none"></div>
     <div class="search-wrap">
       <span class="search-ico">🔍</span>
       <input class="search-inp" id="vocab-search" type="text" placeholder="Zoek woord of vertaling..." oninput="renderVocabDebounced()">
@@ -156,7 +156,7 @@
       <button class="fc" onclick="filterW('mastered',this)">Beheerst</button>
       <button class="fc" onclick="filterW('fouten',this)">Fouten</button>
       <button class="fc" onclick="filterW('pinned',this)">Gemarkeerd</button>
-      <button class="fc fc-bj" onclick="filterW('bijles',this)">📝 Bijles</button>
+
     </div>
   </div>
   <div class="w-list" id="w-list"></div>
@@ -293,11 +293,9 @@
 
 <!-- ═══════════════════ NAV ═══════════════════ -->
 <div class="bnav" id="bnav" style="display:none">
-  <button class="nb on" onclick="navTo('home',this)"><div class="ni">🏠</div><div class="nl">Thuis</div></button>
+  <button class="nb on" onclick="bjTabTap(this)"><div class="ni">📝</div><div class="nl">Bijles</div></button>
   <button class="nb" onclick="navTo('review',this)"><div class="ni">📚</div><div class="nl">Woorden</div></button>
-  <button class="nb" onclick="bjTabTap(this)"><div class="ni">📝</div><div class="nl">Bijles</div></button>
   <button class="nb" onclick="navTo('verbs',this)"><div class="ni">🔤</div><div class="nl">Werkwoord</div></button>
-  <button class="nb" onclick="navTo('grammar',this)"><div class="ni">📕</div><div class="nl">Grammatica</div></button>
   <button class="nb" onclick="navTo('profile',this)"><div class="ni">👤</div><div class="nl">Profiel</div></button>
 </div>
 

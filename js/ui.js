@@ -57,13 +57,11 @@ function goHome(){
   }
   _BJ_HZ=new Set();
   _BJ_ALIAS={};document.body.classList.remove('bj-roman-ex');
-  showScreen('home');
+  // Thuis = je bijles
+  const tab=CL&&CL.id==='_ww'?'verbs':'bijles';
+  CL=null;
   document.getElementById('bnav').style.display='flex';
-  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
-  document.querySelector('.nb').classList.add('on');
-  renderHome();
-  const firstActive=document.querySelector('.l-node.u');
-  if(firstActive)setTimeout(()=>firstActive.scrollIntoView({behavior:'smooth',block:'center'}),100);
+  navTo(tab,document.querySelectorAll('.nb')[_NAV.indexOf(tab)]);
 }
 
 // ══════════════════════════════════════════════════════
@@ -297,15 +295,15 @@ function _vocabDedupe(list){
 function renderVocab(){
   renderDrillCards();
   const search=(document.getElementById('vocab-search')?.value||'').toLowerCase().trim();
-  const isBj=wFilter==='bijles';
+  const isBj=true; // de woordenlijst toont alleen nog je bijleswoorden
   // Bijleswoorden staan ook in de gewone lijst (om op te zoeken), met een eigen label
   const BJ=new Set(Object.keys(S.bvocab||{}));
   const bjEnts=Object.entries(S.bvocab||{});
   const courseEnts=Object.entries(S.vocab).filter(([hz])=>!BJ.has(hz));
   const _isSent=hz=>hz.trim().split(/\s+/).length>=3;
-  const ents=isBj?bjEnts:[...courseEnts,...bjEnts.filter(([hz])=>search||!_isSent(hz))];
+  const ents=bjEnts.filter(([hz])=>search||!_isSent(hz)||wFilter!=='all');
   const _uniq=_vocabDedupe(isBj?bjEnts:courseEnts).length;
-  document.getElementById('rev-sub').textContent=isBj?_uniq+' bijleswoorden':`${_uniq} woorden geleerd · ${bjEnts.length} bijles`;
+  document.getElementById('rev-sub').textContent=`${bjEnts.filter(([,v])=>v.intro===true).length} geoefend · ${bjEnts.length} woorden en zinnen`;
   const _bjOk=([hz,v])=>!BJ.has(hz)||v.intro===true; // nog niet geoefende bijleswoorden alleen bij Alle/Bijles
   let list=ents;
   if(wFilter==='learning') list=ents.filter(e=>_bjOk(e)&&(e[1].masteryLevel||1)>=2&&(e[1].masteryLevel||1)<=3);
@@ -372,7 +370,7 @@ function renderVocab(){
       <div class="wc-hz">${hz}</div>
       <div class="wc-info">
         <div class="wc-pron">${pron}</div>
-        <div class="wc-nl">${v.nl||''}${tagBadgeHTML(v.tag)}${isBj&&wFilter!=='bijles'?' <span class="wc-bj-tag">📝 bijles</span>':''}</div>
+        <div class="wc-nl">${v.nl||''}${tagBadgeHTML(v.tag)}</div>
         <div class="wc-next">${fresh?'Nog niet geoefend':due?'Review nu klaar':'⏱ Review: '+nxt}${v.errors>0?` · ❌ ${v.errors}x fout`:''}</div>
       </div>
       <button class="spk-btn wc-spk" onclick="event.stopPropagation();speakHz('${hz}','${(v.tr||'').replace(/'/g,"\\'")}')">🔊</button>
@@ -527,7 +525,7 @@ function renderProfile(){
   updateSkipListeningBtn();
   updateFontBtns();
   const _vEl=document.getElementById('app-version');
-  if(_vEl)_vEl.textContent='v138 · Sakura';
+  if(_vEl)_vEl.textContent='v139 · Sakura';
 }
 
 // ══════════════════════════════════════════════════════

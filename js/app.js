@@ -3,7 +3,7 @@
 // ══════════════════════════════════════════════════════
 // ── Swipe-navigatie tussen tabs ──
 let _txStart=0,_tyStart=0;
-const _NAV=['home','review','bijles','verbs','grammar','profile'];
+const _NAV=['bijles','review','verbs','profile'];
 document.addEventListener('touchstart',e=>{
   _txStart=e.touches[0].clientX;
   _tyStart=e.touches[0].clientY;
@@ -234,8 +234,8 @@ try{
   setupRomanReveal();
   if(S.name){
     document.getElementById('bnav').style.display='flex';
-    renderHome();
-    showScreen('home');
+    // De app opent op je bijles (de gewone cursus staat niet meer in beeld)
+    navTo('bijles',document.querySelector('.nb'));
     scheduleReminder();
   }else{
     document.getElementById('bnav').style.display='none';
