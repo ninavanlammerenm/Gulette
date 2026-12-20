@@ -973,3 +973,5 @@ body.dark-mode .drill-card{background:#352820;border-color:#4A3028}
 .bj-dq-ans{width:100%;box-sizing:border-box;border:1px solid var(--ink-xl);border-radius:var(--r-xs);padding:8px 10px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;background:var(--cream);color:var(--ink)}
 .bj-dq-done summary{cursor:pointer;font-weight:900;color:var(--ink-m);padding:8px 0}
 .vocab-les{width:100%;margin-top:8px;border:1px solid var(--ink-xl);border-radius:var(--r-sm);padding:10px 12px;font-family:'Nunito',sans-serif;font-weight:800;color:var(--ink);background:var(--white)}
+
+.bj-make-inp{min-height:84px;resize:vertical;font-size:18px;line-height:1.5}

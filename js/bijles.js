@@ -203,13 +203,17 @@ function _bjDocentList(){
   _bjList().forEach(l=>l.items.forEach(it=>{
     if(it.note&&/vraag na|vraag of|controleer/i.test(it.note)) out.push({id:'n_'+it.id,les:l.id,q:`${it.tr||it.hz} (${it.nl}): ${it.note}`});
   }));
+  (S.bjMy||[]).filter(m=>!m.checked).forEach(m=>out.push({id:'my_'+m.id,les:'',q:`Klopt mijn zin met ${m.word} (${m.nl})? ${m.text}`}));
   return out.map(x=>({...x,no:lesNo[x.les]||0,done:!!(st[x.id]&&st[x.id].done),ans:(st[x.id]&&st[x.id].ans)||''}))
     .sort((a,b)=>(a.done-b.done)||(a.no-b.no));
 }
 function bjDocentOpenCount(){ return _bjDocentList().filter(x=>!x.done).length; }
 function bjOpenDocent(){ bjOpenLesson('__docent'); }
-function bjDocentToggle(id){ const st=S.bjDocent||(S.bjDocent={}); st[id]=st[id]||{}; st[id].done=!st[id].done; save(); renderBijles(); }
-function bjDocentAns(id,val){ const st=S.bjDocent||(S.bjDocent={}); st[id]=st[id]||{}; st[id].ans=val; if(val.trim()) st[id].done=true; save(); }
+function bjDocentToggle(id){ if(id.startsWith('my_')) return bjMyToggle(id.slice(3)); const st=S.bjDocent||(S.bjDocent={}); st[id]=st[id]||{}; st[id].done=!st[id].done; save(); renderBijles(); }
+function bjDocentAns(id,val){
+  if(id.startsWith('my_')){ bjMyCorr(id.slice(3),val); return; }
+  const st=S.bjDocent||(S.bjDocent={}); st[id]=st[id]||{}; st[id].ans=val; if(val.trim()) st[id].done=true; save();
+}
 function bjDocentCopy(){
   const txt=_bjDocentList().filter(x=>x.ans).map(x=>`${x.no?'Les '+x.no+': ':''}${x.q}\n→ ${x.ans}`).join('\n\n');
   if(!txt){ showToast('Nog geen antwoorden ingevuld'); return; }
@@ -245,6 +249,7 @@ function renderBijles(){
   const wrap=document.getElementById('bj-content');
   if(!wrap) return;
   if(_bjOpen==='__docent') return renderDocent();
+  if(_bjOpen==='__mijn') return renderMy();
   if(_bjOpen && _bjFind(_bjOpen)) return renderBijlesDetail();
   _bjOpen=null;
   const list=[..._bjList()].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -597,8 +602,9 @@ function bjStartSession(hzList,title,opts){
   const keys=hzList.filter(hz=>st[hz]);
   const words=keys.map(hz=>({key:hz,hz:show(hz),nl:st[hz].nl,tr:toRm[hz]?'':(st[hz].tr||''),masteryLevel:st[hz].masteryLevel||1,sent:hz.trim().split(/\s+/).length>=3,diff:_bjDiff(st[hz]),miss:st[hz].miss||{}}));
   const qs=(opts.questions||[]).map(_bjAnswerEx);
-  if(!words.length&&!qs.length){showToast('Nog niets om te oefenen');return;}
-  const extra=opts.comp?_bjCompExercises(opts.comp,roman):[];
+  if(!words.length&&!qs.length&&!(opts.extraEx||[]).length){showToast('Nog niets om te oefenen');return;}
+  const extra=[...(opts.comp?_bjCompExercises(opts.comp,roman):[]),...(opts.extraEx||[])];
+  if(opts.make){ const mk=_bjMakeEx(roman); if(mk) extra.push(mk); }
   const exs=[...(words.length?_bjBuildExercises(words,show,roman):[]),...extra,...qs];
   if(!exs.length){showToast('Voeg minstens 4 woorden toe om te kunnen oefenen');return;}
   // 'Eerst gezien' = de eerste keer dat je het oefent (niet wanneer de les is toegevoegd)
@@ -637,7 +643,7 @@ function bjStartReview(lessonId){
   const l=lessonId&&lessons[0];
   // Les 16 (vergelijken): een paar keer -tar / -tarin plakken
   const comp=lessonId==='bl16'?3:(!lessonId&&_bjCompStarted()?1:0);
-  bjStartSession([...new Set(keys)],l?(l.title||'Bijles'):'Bijles-herhaling',{questions:_bjPickQuestions(lessons,1),comp});
+  bjStartSession([...new Set(keys)],l?(l.title||'Bijles'):'Bijles-herhaling',{questions:_bjPickQuestions(lessons,1),comp,make:true});
 }
 function bjPractice(lessonId){ bjStartReview(lessonId); }
 
@@ -676,7 +682,9 @@ function renderBjHome(){
     <div class="rh-btn">${active?'Begin →':'Alles herhaald ✓'}</div>`;
   const dqN=bjDocentOpenCount();
   const dqCard=dqN?`<div class="bj-dq-card" onclick="bjOpenDocent()"><span>❓</span><div><b>Vragen voor je docent</b><small>${dqN} open — neem ze mee naar je bijles</small></div><span class="bj-card-arr">→</span></div>`:'';
-  const tb=document.getElementById('test-banner'); if(tb) tb.innerHTML=(_bjLessonSoon()?_bjPrepCard():'')+dqCard+_bjInsightsCard();
+  const myN=(S.bjMy||[]).length;
+  const myCard=`<div class="bj-dq-card" onclick="bjOpenMy()"><span>✍️</span><div><b>Mijn zinnen</b><small>${myN?`${myN} zelf gemaakt — ${(S.bjMy||[]).filter(m=>!m.checked).length} nog na te kijken`:'Maak zelf zinnen met je nieuwe woorden'}</small></div><span class="bj-card-arr">→</span></div>`;
+  const tb=document.getElementById('test-banner'); if(tb) tb.innerHTML=(_bjLessonSoon()?_bjPrepCard():'')+dqCard+myCard+_bjInsightsCard();
   // Lestegels, per blok van 5 bijlessen
   const cw=document.getElementById('chapters-wrap');
   const newest=all.length?all[all.length-1].id:null;
@@ -1219,4 +1227,109 @@ function bjSkipSentence(k){
   EXS=[...EXS.slice(0,EI+1),...rest];
   showToast('Deze zin zie je een week niet');
   WAITING=false; hideFB(); nextEx();
+}
+
+
+// ══════════════════════════════════════════════════════
+// EIGEN ZINNEN — zelf een zin maken met een (nieuw) woord
+// S.bjMy: [{id,key,word,nl,text,d,checked,corr}]
+// ══════════════════════════════════════════════════════
+function _bjMy(){ return S.bjMy||(S.bjMy=[]); }
+// Kies een woord dat je net kent (niveau 2-3), niet de afgelopen week al gebruikt
+function _bjMakeEx(roman){
+  const st=_bjStore(), now=Date.now(), used=new Set(_bjMy().filter(m=>now-m.d<7*864e5).map(m=>m.key));
+  const cands=_bjList().flatMap(l=>l.items).filter(it=>!_bjIsSentence(it)&&!/…/.test(it.hz)&&st[it.hz]&&st[it.hz].intro&&(st[it.hz].masteryLevel||1)>=2&&(st[it.hz].masteryLevel||1)<=4&&!used.has(it.hz));
+  if(!cands.length) return null;
+  const it=cands[Math.floor(Math.random()*cands.length)];
+  return {type:'make',key:it.hz,word:roman?(it.tr||it.hz):it.hz,tr:it.tr||'',nl:it.nl};
+}
+function bjRenderMake(ex,body){
+  const roman=!!(CL&&CL._bjRoman);
+  body.innerHTML=`
+    <div class="type-pill">✍️ Maak zelf een zin</div>
+    <p style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:12px">Maak een eigen zin met dit woord:</p>
+    <div class="ctx-card" style="margin-bottom:14px;text-align:center">
+      <div class="ctx-sentence">${_bjEsc(ex.word)}</div>
+      ${roman||!ex.tr?'':`<div class="ctx-tr">${_bjEsc(ex.tr)}</div>`}
+      <div class="ctx-nl">${_bjEsc(ex.nl)}</div>
+    </div>
+    <p style="font-size:12.5px;font-weight:700;color:var(--ink-m);margin-bottom:8px">Typ in Roman of in Dari. Denk aan het werkwoord achteraan.</p>
+    <textarea class="t-inp bj-make-inp" id="bj-make" dir="auto" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Jouw zin…"></textarea>
+    <button class="btn-check" id="bj-make-btn">Klaar ✓</button>
+    <button class="bj-link-btn" id="bj-make-skip" style="margin-top:8px">Nu even niet</button>`;
+  const inp=document.getElementById('bj-make');
+  document.getElementById('bj-make-btn').addEventListener('click',()=>bjCheckMake(ex,inp.value));
+  document.getElementById('bj-make-skip').addEventListener('click',()=>{ if(!WAITING){ WAITING=true; nextEx(); } });
+}
+function bjCheckMake(ex,val){
+  if(WAITING) return;
+  val=(val||'').trim();
+  if(!val){ document.getElementById('bj-make').focus(); return; }
+  WAITING=true;
+  const st=_bjStore(), v=st[ex.key]||{};
+  const nm=s=>String(s||'').toLowerCase().replace(/[\u200c\u064B-\u0652]/g,'').replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
+  const T=nm(val), cand=[ex.key,v.tr,ex.word].filter(Boolean).map(nm);
+  const firstTok=c=>c.split(' ')[0];
+  const usedWord=cand.some(c=>T.includes(c)||T.split(' ').includes(firstTok(c)));
+  const toks=val.split(/[،,.!?؟;]+/).map(c=>c.trim().split(/\s+/).map(_bjCore).filter(Boolean)).filter(c=>c.length);
+  const lastF=toks.length?_bjFormOf(toks[toks.length-1].slice(-1)[0]):null;
+  const anyF=toks.flat().map(_bjFormOf).find(Boolean);
+  const roman=!!(CL&&CL._bjRoman);
+  const lines=[];
+  lines.push(usedWord?'✓ Je hebt het woord gebruikt.':'⚠️ Ik zie het woord niet terug in je zin — klopt dat?');
+  if(lastF) lines.push(`✓ Werkwoord achteraan: ${roman?lastF.tr:lastF.hz+' ('+lastF.tr+')'} = ${lastF.nl}`);
+  else if(anyF) lines.push(`⚠️ Het werkwoord ${roman?anyF.tr:anyF.hz+' ('+anyF.tr+')'} staat niet achteraan. In het Hazaragi komt het werkwoord aan het eind.`);
+  else lines.push('💭 Ik herken geen werkwoord dat ik ken. Dat kan kloppen, je docent kijkt het na.');
+  _bjMy().push({id:'m'+Date.now().toString(36),key:ex.key,word:ex.word,nl:ex.nl,text:val,d:Date.now(),checked:false,corr:''});
+  if(usedWord){ CC++; LXP+=8; sfxCorrect(); sparkles(); } else { sfxWrong(); }
+  save();
+  const card=document.createElement('div');
+  card.className='bj-ans-fb '+(usedWord&&lastF?'ok':'');
+  card.innerHTML=`<div class="bj-ans-fb-ttl">💡 Je zin is bewaard</div>${lines.map(l=>`<div>${_bjEsc(l)}</div>`).join('')}
+    <div class="bj-ans-judge-lbl" style="margin-top:8px">Je zin staat bij Mijn zinnen en bij Vragen voor je docent, zodat zij hem kan nakijken.</div>`;
+  document.getElementById('l-body').appendChild(card);
+  document.getElementById('bj-make-btn').style.display='none';
+  document.getElementById('bj-make-skip').style.display='none';
+  card.scrollIntoView({block:'nearest',behavior:'smooth'});
+  showFB(true,'Mooi gemaakt!','Je zin is bewaard','');
+}
+// Lijst: mijn zinnen
+function bjOpenMy(){ bjOpenLesson('__mijn'); }
+function bjMyCorr(id,val){ const m=_bjMy().find(x=>x.id===id); if(!m) return; m.corr=val; m.checked=!!val.trim()||m.checked; save(); }
+function bjMyToggle(id){ const m=_bjMy().find(x=>x.id===id); if(!m) return; m.checked=!m.checked; save(); renderBijles(); }
+function bjMyDel(id){ S.bjMy=_bjMy().filter(x=>x.id!==id); save(); renderBijles(); }
+function bjMyCopy(){
+  const txt=_bjMy().map(m=>`${m.word} (${m.nl}): ${m.text}${m.corr?`\n→ verbeterd: ${m.corr}`:''}`).join('\n\n');
+  if(!txt){ showToast('Nog geen zinnen'); return; }
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>showToast('Gekopieerd — stuur het naar je docent of plak het hier'),()=>showToast('Kopiëren lukt niet op dit toestel'));
+}
+function renderMy(){
+  const wrap=document.getElementById('bj-content');
+  document.getElementById('bj-sub').textContent='Zinnen die je zelf gemaakt hebt';
+  const list=[..._bjMy()].sort((a,b)=>(a.checked-b.checked)||(b.d-a.d));
+  const row=m=>`<div class="bj-dq${m.checked?' done':''}">
+      <button class="bj-dq-check" onclick="bjMyToggle('${m.id}')">${m.checked?'✓':''}</button>
+      <div class="bj-dq-body">
+        <div class="bj-dq-les">${_bjEsc(m.word)} · ${_bjEsc(m.nl)}</div>
+        <div class="bj-dq-q" dir="auto">${_bjEsc(m.text)}</div>
+        <input class="bj-dq-ans" dir="auto" placeholder="Verbetering van je docent…" value="${_bjEsc(m.corr)}" onchange="bjMyCorr('${m.id}',this.value)">
+        <button class="bj-link-btn" style="margin:4px 0 0;padding:0;font-size:12px" onclick="bjMyDel('${m.id}')">Verwijderen</button>
+      </div>
+    </div>`;
+  wrap.innerHTML=`<div class="bj-detail-top">
+      <button class="btn-x" onclick="bjBack()">←</button>
+      <div class="bj-detail-ttl">Mijn zinnen</div>
+    </div>
+    <div class="bj-notes" style="margin-bottom:12px">In je herhaling krijg je af en toe een woord om zelf een zin mee te maken. Laat ze nakijken door je docent en schrijf de verbetering erbij. Plak daarna alles hier in de chat, dan zet ik de goede zinnen in je les.</div>
+    ${list.map(row).join('')||'<div class="bj-empty-sub" style="text-align:center;padding:16px">Nog geen eigen zinnen. Ze komen vanzelf in je herhaling.</div>'}
+    <button class="btn-home" style="margin-top:14px" onclick="bjMyCopy()">📋 Kopieer mijn zinnen</button>
+    <button class="bj-link-btn" style="margin-top:8px" onclick="bjStartMake()">✍️ Nu een zin maken</button>`;
+}
+// Los oefenen: 3 zinnen maken
+function bjStartMake(){
+  const roman=_bjPracticeScript()==='roman';
+  const exs=[0,1,2].map(()=>_bjMakeEx(roman)).filter(Boolean);
+  const seen=new Set(); const uniq=exs.filter(e=>!seen.has(e.key)&&seen.add(e.key));
+  if(!uniq.length){ showToast('Oefen eerst wat woorden, dan kun je er zinnen mee maken'); return; }
+  bjStartSession([],'Eigen zinnen',{extraEx:uniq});
 }
