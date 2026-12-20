@@ -305,7 +305,15 @@ function renderVocab(){
   const bjEnts=Object.entries(S.bvocab||{});
   const courseEnts=Object.entries(S.vocab).filter(([hz])=>!BJ.has(hz));
   const _isSent=hz=>hz.trim().split(/\s+/).length>=3;
-  const ents=bjEnts.filter(([hz])=>search||!_isSent(hz)||wFilter!=='all');
+  // Filter per bijles
+  const lesSel=document.getElementById('vocab-les'), lessons=typeof _bjLessonsOrdered==='function'?_bjLessonsOrdered():[];
+  if(lesSel){
+    const cur=S.vocabLes||'';
+    lesSel.innerHTML='<option value="">Alle lessen</option>'+lessons.map((l,i)=>`<option value="${l.id}"${l.id===cur?' selected':''}>Les ${i+1}: ${(l.title||'').replace(/^Les\s*\d+\s*:\s*/i,'')}</option>`).join('');
+  }
+  const lesL=S.vocabLes&&lessons.find(l=>l.id===S.vocabLes);
+  const lesSet=lesL?new Set(lesL.items.map(i=>i.hz)):null;
+  const ents=bjEnts.filter(([hz])=>(!lesSet||lesSet.has(hz))&&(search||lesSet||!_isSent(hz)||wFilter!=='all'));
   const _uniq=_vocabDedupe(isBj?bjEnts:courseEnts).length;
   document.getElementById('rev-sub').textContent=`${bjEnts.filter(([,v])=>v.intro===true).length} geoefend · ${bjEnts.length} woorden en zinnen`;
   const _bjOk=([hz,v])=>!BJ.has(hz)||v.intro===true; // nog niet geoefende bijleswoorden alleen bij Alle/Bijles
@@ -529,7 +537,7 @@ function renderProfile(){
   updateSkipListeningBtn();
   updateFontBtns();
   const _vEl=document.getElementById('app-version');
-  if(_vEl)_vEl.textContent='v140 · Sakura';
+  if(_vEl)_vEl.textContent='v141 · Sakura';
 }
 
 // ══════════════════════════════════════════════════════
@@ -786,7 +794,7 @@ function showWordDetail(hz,bj){
     </div>
     <div style="display:flex;gap:8px;margin-top:4px">
       <button class="btn-check" style="position:static;flex:1" id="wd-drill">Oefen nu</button>
-      <button class="btn-check" style="position:static;flex:1;background:linear-gradient(135deg,var(--lav-l),var(--lav));color:var(--ink)" id="wd-lesson">${bj?'Bijles':'Les'}</button>
+      <button class="btn-check" style="position:static;flex:1;background:linear-gradient(135deg,var(--lav-l),var(--lav));color:var(--ink)" id="wd-lesson">${bj?(()=>{const L=typeof _bjLessonsOrdered==='function'?_bjLessonsOrdered():[];const i=L.findIndex(l=>l.items.some(x=>x.hz===hz));return i>=0?'Naar les '+(i+1):'Bijles';})():'Les'}</button>
       <button class="btn-check" style="position:static;flex:1;background:var(--ink-xl);color:var(--ink)" id="wd-close">Sluiten</button>
     </div>
     <button class="spk-btn" style="margin-top:8px;width:100%;border-radius:var(--r-xs);height:auto;padding:10px;font-size:13px;font-family:'Nunito',sans-serif;font-weight:800" onclick="speakHz('${hz}','${_esc(v.tr)}',true)">🐢 Langzaam afspelen</button>`;

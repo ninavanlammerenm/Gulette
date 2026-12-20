@@ -49,6 +49,9 @@ document.addEventListener('keydown', function(e){
 
 // ── Veilige event delegation ──
 document.addEventListener('click', function(e){
+  // Woordkaart in de woordenlijst: details openen
+  const wc = e.target.closest('.wc[data-hz]');
+  if(wc&&!e.target.closest('button')){ showWordDetail(wc.dataset.hz, wc.dataset.bj==='1'); return; }
   const tile = e.target.closest('[data-action]');
   if(!tile) return;
   const action = tile.dataset.action;
@@ -58,8 +61,6 @@ document.addEventListener('click', function(e){
   if(action === 'mc_hz')   chkMC_hz(tile, tile.dataset.chosen, tile.dataset.correct, tile.dataset.nl, tile.dataset.tr);
   if(action === 'sentence_mc') chkSentenceMC(tile, tile.dataset.chosen, tile.dataset.correct, tile.dataset.hz, tile.dataset.tr);
 
-  const wc = e.target.closest('.wc[data-hz]');
-  if(wc) showWordDetail(wc.dataset.hz, wc.dataset.bj==='1');
 });
 
 // ══════════════════════════════════════════════════════

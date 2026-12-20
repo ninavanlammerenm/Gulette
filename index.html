@@ -148,6 +148,7 @@
     <div class="search-wrap">
       <span class="search-ico">🔍</span>
       <input class="search-inp" id="vocab-search" type="text" placeholder="Zoek woord of vertaling..." oninput="renderVocabDebounced()">
+      <select class="vocab-les" id="vocab-les" onchange="S.vocabLes=this.value;save();renderVocab()"></select>
     </div>
     <div class="filter-row">
       <button class="fc on" onclick="filterW('all',this)">Alle</button>

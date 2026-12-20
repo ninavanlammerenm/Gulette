@@ -195,6 +195,48 @@ function _bjPickDue(keys,max){
 }
 function _bjBar(n,t){ const p=t?Math.round(n/t*100):0; return `<div class="bj-bar"><div class="bj-bar-fill" style="width:${p}%"></div></div>`; }
 
+// ── Vragen voor de docent ──
+function _bjDocentList(){
+  const st=S.bjDocent||(S.bjDocent={});
+  const lesNo={}; _bjLessonsOrdered().forEach((l,i)=>lesNo[l.id]=i+1);
+  const out=(typeof BJ_DOCENT_Q!=='undefined'?BJ_DOCENT_Q:[]).map(x=>({id:x.id,les:x.les,q:x.q}));
+  _bjList().forEach(l=>l.items.forEach(it=>{
+    if(it.note&&/vraag na|vraag of|controleer/i.test(it.note)) out.push({id:'n_'+it.id,les:l.id,q:`${it.tr||it.hz} (${it.nl}): ${it.note}`});
+  }));
+  return out.map(x=>({...x,no:lesNo[x.les]||0,done:!!(st[x.id]&&st[x.id].done),ans:(st[x.id]&&st[x.id].ans)||''}))
+    .sort((a,b)=>(a.done-b.done)||(a.no-b.no));
+}
+function bjDocentOpenCount(){ return _bjDocentList().filter(x=>!x.done).length; }
+function bjOpenDocent(){ bjOpenLesson('__docent'); }
+function bjDocentToggle(id){ const st=S.bjDocent||(S.bjDocent={}); st[id]=st[id]||{}; st[id].done=!st[id].done; save(); renderBijles(); }
+function bjDocentAns(id,val){ const st=S.bjDocent||(S.bjDocent={}); st[id]=st[id]||{}; st[id].ans=val; if(val.trim()) st[id].done=true; save(); }
+function bjDocentCopy(){
+  const txt=_bjDocentList().filter(x=>x.ans).map(x=>`${x.no?'Les '+x.no+': ':''}${x.q}\n→ ${x.ans}`).join('\n\n');
+  if(!txt){ showToast('Nog geen antwoorden ingevuld'); return; }
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>showToast('Gekopieerd — plak het in de chat met Claude'),()=>showToast('Kopiëren lukt niet op dit toestel'));
+}
+function renderDocent(){
+  const wrap=document.getElementById('bj-content');
+  document.getElementById('bj-sub').textContent='Om na te vragen tijdens je bijles';
+  const list=_bjDocentList(), open=list.filter(x=>!x.done), done=list.filter(x=>x.done);
+  const row=x=>`<div class="bj-dq${x.done?' done':''}">
+      <button class="bj-dq-check" onclick="bjDocentToggle('${x.id}')">${x.done?'✓':''}</button>
+      <div class="bj-dq-body">
+        ${x.no?`<div class="bj-dq-les">Les ${x.no}</div>`:''}
+        <div class="bj-dq-q">${_bjEsc(x.q)}</div>
+        <input class="bj-dq-ans" placeholder="Antwoord van je docent…" value="${_bjEsc(x.ans)}" onchange="bjDocentAns('${x.id}',this.value)">
+      </div>
+    </div>`;
+  wrap.innerHTML=`<div class="bj-detail-top">
+      <button class="btn-x" onclick="bjBack()">←</button>
+      <div class="bj-detail-ttl">Vragen voor je docent</div>
+    </div>
+    <div class="bj-notes" style="margin-bottom:12px">Vink af wat je gevraagd hebt en schrijf het antwoord erbij. Met de knop onderaan kopieer je alle antwoorden, plak ze daarna in de chat, dan pas ik de app aan.</div>
+    ${open.map(row).join('')||'<div class="bj-empty-sub" style="text-align:center;padding:16px">Alles gevraagd 🎉</div>'}
+    ${done.length?`<details class="bj-dq-done"><summary>Gevraagd (${done.length})</summary>${done.map(row).join('')}</details>`:''}
+    <button class="btn-home" style="margin-top:14px" onclick="bjDocentCopy()">📋 Kopieer antwoorden</button>`;
+}
+
 function renderBijles(){
   // Staat Thuis open (bijv. na een instelling wijzigen)? Dan Thuis bijwerken
   const _home=document.getElementById('screen-home');
@@ -202,6 +244,7 @@ function renderBijles(){
   seedBijles();
   const wrap=document.getElementById('bj-content');
   if(!wrap) return;
+  if(_bjOpen==='__docent') return renderDocent();
   if(_bjOpen && _bjFind(_bjOpen)) return renderBijlesDetail();
   _bjOpen=null;
   const list=[..._bjList()].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -631,7 +674,9 @@ function renderBjHome(){
   hero.innerHTML=`<div class="rh-deco">📝</div><div class="rh-title">Bijles-herhaling</div>
     <div class="rh-count">${due}</div><div class="rh-label">te herhalen${nw?` · ${nw} nieuw`:''}</div>
     <div class="rh-btn">${active?'Begin →':'Alles herhaald ✓'}</div>`;
-  const tb=document.getElementById('test-banner'); if(tb) tb.innerHTML=(_bjLessonSoon()?_bjPrepCard():'')+_bjInsightsCard();
+  const dqN=bjDocentOpenCount();
+  const dqCard=dqN?`<div class="bj-dq-card" onclick="bjOpenDocent()"><span>❓</span><div><b>Vragen voor je docent</b><small>${dqN} open — neem ze mee naar je bijles</small></div><span class="bj-card-arr">→</span></div>`:'';
+  const tb=document.getElementById('test-banner'); if(tb) tb.innerHTML=(_bjLessonSoon()?_bjPrepCard():'')+dqCard+_bjInsightsCard();
   // Lestegels, per blok van 5 bijlessen
   const cw=document.getElementById('chapters-wrap');
   const newest=all.length?all[all.length-1].id:null;

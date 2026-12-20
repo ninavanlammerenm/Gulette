@@ -1535,3 +1535,32 @@ const BIJLES_QUESTIONS={
     {id:'bl19_q5', q:'برای رهنمایی تشکر کو', qtr:'baraye rahnamayi tashakkur ku', nl:'Bedank iemand beleefd voor het advies', expect:['تشکر'], ex:'tashakkur kheili ziad az rahnamayi-ye shuma!', exhz:'تشکر خیلی زیاد از رهنمایی شما!'}
   ]
 };
+
+// ══════════════════════════════════════════════════════
+// VRAGEN VOOR DE DOCENT — twijfelgevallen om na te vragen (ids nooit hergebruiken)
+// Woorden met een notitie 'vraag na' / 'controleer' komen er automatisch bij.
+// ══════════════════════════════════════════════════════
+const BJ_DOCENT_Q=[
+  {id:'dq1',les:'bl6',q:'Is khana-ye mo ra rooshan kadid (jullie brengen licht in ons huis) goed, of moet dat ook khana aabaad zijn?'},
+  {id:'dq2',les:'bl10',q:'Ik heb aan = ma pushidum? Je schreef ma posidim. En ik trek aan = mi-pushum (je schreef man mi pusham)?'},
+  {id:'dq3',les:'bl10',q:'Hoe schrijf je ba tu khub miga (het staat je goed) in Dari-schrift?'},
+  {id:'dq4',les:'bl10',q:'Bazi-ha: betekent dat iemand of sommigen?'},
+  {id:'dq5',les:'bl10',q:'Maten: zeg je koochak / bozorg of khurd / kalaan?'},
+  {id:'dq6',les:'bl11',q:'Wij zitten: neshinem of mi-shinem?'},
+  {id:'dq7',les:'bl11',q:'Daryo: is dat rivier of zee / strand? En derya voor een gracht?'},
+  {id:'dq8',les:'bl11',q:'Hoek van de straat: kunj-e sarak of kizh-e khiaban?'},
+  {id:'dq9',les:'bl11',q:'Dost dashtan (houden van): gebruik je dat, of altijd khosh darum?'},
+  {id:'dq10',les:'bl11',q:'Hoe zeg je regenjas (baaraan-daag?), ov-kaart (khaad-e transport?) en paskamer (otaq?)'},
+  {id:'dq11',les:'bl12',q:'Ik wil: mi-khayum, mi-khaam of mi-khaham? Je schreef ze alle drie.'},
+  {id:'dq12',les:'bl12',q:'Beleefde vormen: khair bebined, lutf dared, biyaid (met -ed) of met -en zoals in de PDF?'},
+  {id:'dq13',les:'bl12',q:'Uitrusten: rest mukunum of istirahat mukunum?'},
+  {id:'dq14',les:'bl13',q:'Bel maar: zang bezan of call bezan?'},
+  {id:'dq15',les:'bl14',q:'Ik heb nodig: lazim darum of lazam darum?'},
+  {id:'dq16',les:'bl15',q:'Is tashakkur fawq-ul-ada fout, of liever tashakkur kheili ziad?'},
+  {id:'dq17',les:'bl18',q:'Hoe zeg je beleefd schiet alstublieft op tegen je schoonmoeder (zood sho is informeel)?'},
+  {id:'dq18',les:'bl18',q:'Zaroor nesta / zaroor muwafiq nestum: wat bedoelde je met de rode markering?'},
+  {id:'dq19',les:'bl19',q:'Wij hebben keelpijn: galoo-dard darem of galoo-dard astem?'},
+  {id:'dq20',les:'',q:'Verleden tijd: zijn amadum (ik kwam), khastum (ik wilde), danistum (ik wist) en shudum (ik werd) goed in het Hazaragi?'},
+  {id:'dq21',les:'',q:'Werkwoorden met mi-zanum: zeg je ook dar mi-zanum (kloppen), dast mi-zanum (aanraken), shana mi-zanum (haar kammen) en sar mi-zanum (langsgaan)?'},
+  {id:'dq22',les:'',q:'Naar buiten gaan: alleen berun mi-shum, of ook berun murum?'}
+];
