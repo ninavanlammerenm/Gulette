@@ -1153,16 +1153,22 @@ function bjCheckAnswer(q,val){
 // VOORBEREIDEN OP JE BIJLES
 // ══════════════════════════════════════════════════════
 const BJ_DAYS=['zo','ma','di','wo','do','vr','za'];
-function bjSetDay(d){ S.bjDay=(S.bjDay===d?null:d); save(); renderBijles(); }
+// Bijlesdagen: meerdere dagen mogelijk (S.bjDays); oude enkele dag (S.bjDay) wordt overgenomen
+function _bjDays(){
+  if(!Array.isArray(S.bjDays)){ S.bjDays=(S.bjDay===null||S.bjDay===undefined)?[]:[S.bjDay]; delete S.bjDay; }
+  return S.bjDays;
+}
+function bjSetDay(d){ const a=_bjDays(), i=a.indexOf(d); if(i>=0) a.splice(i,1); else a.push(d); save(); renderBijles(); }
 function _bjDayRow(){
-  return `<div class="bj-daily-row bj-day-row"><span>Mijn bijlesdag <small>(voor de voorbereiding)</small></span><span class="bj-day-chips">${[1,2,3,4,5,6,0].map(d=>`<button class="fc${S.bjDay===d?' on':''}" onclick="bjSetDay(${d})">${BJ_DAYS[d]}</button>`).join('')}</span></div>`;
+  const a=_bjDays();
+  return `<div class="bj-daily-row bj-day-row"><span>Mijn bijlesdagen <small>(tik alle dagen aan)</small></span><span class="bj-day-chips">${[1,2,3,4,5,6,0].map(d=>`<button class="fc${a.includes(d)?' on':''}" onclick="bjSetDay(${d})">${BJ_DAYS[d]}</button>`).join('')}</span></div>`;
 }
 // 'today' / 'tomorrow' / null
 function _bjLessonSoon(){
-  if(S.bjDay===null||S.bjDay===undefined) return null;
+  const a=_bjDays(); if(!a.length) return null;
   const d=new Date().getDay();
-  if(d===S.bjDay) return 'today';
-  if((d+1)%7===S.bjDay) return 'tomorrow';
+  if(a.includes(d)) return 'today';
+  if(a.includes((d+1)%7)) return 'tomorrow';
   return null;
 }
 function _bjPrepCard(){
