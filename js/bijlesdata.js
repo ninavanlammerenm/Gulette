@@ -1330,6 +1330,63 @@ Huiswerk: beantwoord de vijf huiswerkvragen.`,
     {id:'bl18_w34', section:'Gesprek', hz:'چطور استه که شیرینی هم بخریم؟', tr:'chetor asta ki shirini ham bekharem?', nl:'Zullen we ook iets zoets kopen?'},
     {id:'bl18_w35', section:'Gesprek', hz:'من ترجیح می‌دم که از دکان نزدیک بقلوا بخریم', tr:'ma tarjih me-dum ki az dukan-e nazdik baqlawa bekharem', nl:'Ik koop liever baklava bij de winkel dichtbij'}
   ]
+},
+{
+  id:'bl19',
+  title:'Les 19: apotheek en moeten',
+  date:'2026-12-20',
+  notes:`Medicijnen kopen bij de apotheek, uitleg over innemen, en moeten of niet mogen.
+
+Moeten: bayad + be-vorm · ma bayad dawa bukhurum (ik moet medicijnen nemen)
+Niet mogen: nabayad + be-vorm · nabayad aab-e yakh be-noshem (we moeten geen ijswater drinken)
+Net als na mi-khayum komt na bayad de be-vorm: bukhurum, begirum, be-noshem
+
+Nieuwe verbindingswoorden: bad az in-ki (nadat) · pesh az in-ki (voordat) · wagarna (anders, zo niet)
+Hoe vaak: do bar da rooz (twee keer per dag) · bad az ghaza (na het eten) · pesh az ghaza (voor het eten)
+
+Deze PDF had geen aantekeningen van je docent. Kabul-vormen staan in de vorm van je andere lessen (bayad, bukhurum, dared); vaste correcties toegepast (dar → da, jaldi → zood).
+
+Huiswerk: beantwoord de zes huiswerkvragen.`,
+  items:[
+    {id:'bl19_w0', section:'Apotheek', hz:'دواخانه', tr:'dawa-khana', nl:'Apotheek (dawa-khana)', note:'Ook: dukan-e dawa'},
+    {id:'bl19_w1', section:'Apotheek', hz:'قرص', tr:'ghors', nl:'Tablet / pil'},
+    {id:'bl19_w2', section:'Apotheek', hz:'کپسول', tr:'capsule', nl:'Capsule'},
+    {id:'bl19_w3', section:'Apotheek', hz:'شربت', tr:'sharbat', nl:'Siroop / drankje'},
+    {id:'bl19_w4', section:'Apotheek', hz:'قطره', tr:'qatra', nl:'Druppels'},
+    {id:'bl19_w5', section:'Apotheek', hz:'کریم', tr:'krim', nl:'Zalf / crème'},
+    {id:'bl19_w6', section:'Apotheek', hz:'نسخه', tr:'nuskha', nl:'Recept (van de dokter)'},
+    {id:'bl19_w7', section:'Apotheek', hz:'قاشق', tr:'qashuq', nl:'Lepel'},
+    {id:'bl19_w8', section:'Klachten', hz:'سردرد', tr:'sar-dard', nl:'Hoofdpijn'},
+    {id:'bl19_w9', section:'Klachten', hz:'دل‌درد', tr:'del-dard', nl:'Buikpijn'},
+    {id:'bl19_w10', section:'Klachten', hz:'گلودرد', tr:'galoo-dard', nl:'Keelpijn'},
+    {id:'bl19_w11', section:'Klachten', hz:'زکام', tr:'zukaam', nl:'Verkoudheid'},
+    {id:'bl19_w12', section:'Klachten', hz:'بیمارتر', tr:'bimar-tar', nl:'Zieker'},
+    {id:'bl19_w13', section:'Hoe vaak innemen', hz:'دو بار دَ روز', tr:'do bar da rooz', nl:'Twee keer per dag'},
+    {id:'bl19_w14', section:'Hoe vaak innemen', hz:'بعد از غذا', tr:'bad az ghaza', nl:'Na het eten'},
+    {id:'bl19_w15', section:'Hoe vaak innemen', hz:'پیش از غذا', tr:'pesh az ghaza', nl:'Voor het eten'},
+    {id:'bl19_w16', section:'Hoe vaak innemen', hz:'هر هشت ساعت', tr:'har hasht saat', nl:'Elke acht uur'},
+    {id:'bl19_w17', section:'Moeten', hz:'باید', tr:'bayad', nl:'Moeten'},
+    {id:'bl19_w18', section:'Moeten', hz:'نباید', tr:'nabayad', nl:'Niet mogen'},
+    {id:'bl19_w19', section:'Moeten', hz:'باید دوا بخورم', tr:'bayad dawa bukhurum', nl:'Ik moet medicijnen nemen'},
+    {id:'bl19_w20', section:'Moeten', hz:'نباید دوا بخورم', tr:'nabayad dawa bukhurum', nl:'Ik mag geen medicijnen nemen', note:'In de PDF: nabayed dawa na-khoram — vraag na'},
+    {id:'bl19_w21', section:'Moeten', hz:'باید نسخه بگیرم', tr:'bayad nuskha begirum', nl:'Ik moet een recept halen'},
+    {id:'bl19_w22', section:'Moeten', hz:'من نسخه می‌گیرم', tr:'ma nuskha mi-girum', nl:'Ik haal een recept'},
+    {id:'bl19_w23', section:'Verbinden', hz:'بعد از اینکه', tr:'bad az in-ki', nl:'Nadat'},
+    {id:'bl19_w24', section:'Verbinden', hz:'پیش از اینکه', tr:'pesh az in-ki', nl:'Voordat'},
+    {id:'bl19_w25', section:'Verbinden', hz:'وگرنه', tr:'wagarna', nl:'Anders (zo niet)'},
+    {id:'bl19_w26', section:'Verbinden', hz:'رهنمایی', tr:'rahnamayi', nl:'Advies / uitleg'},
+    {id:'bl19_w27', section:'Zinnen', hz:'ببخشید، برای سردرد چه دوا دارید؟', tr:'bebakhshed, baraye sar-dard che dawa dared?', nl:'Pardon, wat heeft u tegen hoofdpijn?'},
+    {id:'bl19_w28', section:'Zinnen', hz:'این قرص را چطور باید بخورم؟', tr:'in ghors ra chetor bayad bukhurum?', nl:'Hoe moet ik deze pil innemen?'},
+    {id:'bl19_w29', section:'Zinnen', hz:'شما باید این قرص را دو بار دَ روز بعد از غذا بخورید', tr:'shuma bayad in ghors ra do bar da rooz bad az ghaza bukhured', nl:'U moet deze pil twee keer per dag na het eten nemen'},
+    {id:'bl19_w30', section:'Zinnen', hz:'نباید آب یخ بنوشیم چونکه گلودرد داریم', tr:'nabayad aab-e yakh be-noshem chun-ki galoo-dard darem', nl:'We moeten geen ijswater drinken, want we hebben keelpijn', note:'In de PDF: galoo-dard astem'},
+    {id:'bl19_w31', section:'Zinnen', hz:'این شربت را هر هشت ساعت یک قاشق بخورید', tr:'in sharbat ra har hasht saat yak qashuq bukhured', nl:'Neem elke acht uur een lepel van deze siroop'},
+    {id:'bl19_w32', section:'Zinnen', hz:'لطفاً دوای این نسخه را بدید', tr:'lotfan dawa-ye in nuskha ra bedid', nl:'Geef me alstublieft het medicijn van dit recept', note:'In de PDF: be-teen — vraag na'},
+    {id:'bl19_w33', section:'Zinnen', hz:'تشکر خیلی زیاد از رهنمایی شما', tr:'tashakkur kheili ziad az rahnamayi-ye shuma', nl:'Heel erg bedankt voor uw advies'},
+    {id:'bl19_w34', section:'Zinnen verbinden', hz:'بعد از اینکه قرص را خوردی، زود شو رست کو', tr:'bad az in-ki ghors ra khurdi, zood sho rest ku', nl:'Nadat je de pil hebt genomen, ga snel rusten'},
+    {id:'bl19_w35', section:'Zinnen verbinden', hz:'پیش از اینکه غذا بخوری، این دوا را بخور', tr:'pesh az in-ki ghaza bukhuri, in dawa ra bukhur', nl:'Neem dit medicijn voordat je gaat eten'},
+    {id:'bl19_w36', section:'Zinnen verbinden', hz:'پیش از اینکه خواب شی، این شربت را بنوش', tr:'pesh az in-ki khwab shi, in sharbat ra benosh', nl:'Drink deze siroop voordat je gaat slapen'},
+    {id:'bl19_w37', section:'Zinnen verbinden', hz:'باید این دوا را بخوری، وگرنه بیمارتر می‌شی', tr:'bayad in dawa ra bukhuri, wagarna bimar-tar mi-shi', nl:'Je moet dit medicijn nemen, anders word je zieker'}
+  ]
 }
 ];
 
@@ -1468,5 +1525,13 @@ const BIJLES_QUESTIONS={
     {id:'bl18_q2', q:'من ترجیح می‌دم که امروز دَ خانه رست کنیم چونکه خیلی مانده استم', qtr:'ma tarjih me-dum ki emrooz da khana rest kunem chun-ki kheili manda astum', nl:'Wat betekent deze zin? Vertaal hem naar het Nederlands', expect:['می\u200cدم'], ex:'Ik blijf vandaag liever thuis uitrusten, want ik ben heel moe', exhz:'Ik blijf vandaag liever thuis uitrusten, want ik ben heel moe'},
     {id:'bl18_q3', q:'این کافی خیلی قیمتی استه + به کافی دیگه می‌ریم', qtr:'in cafe kheili qimati asta + ba cafe-ye diga murem', nl:'Maak er één zin van met pas', expect:['می\u200cریم'], ex:'in cafe kheili qimati asta, pas ba cafe-ye diga murem', exhz:'این کافی خیلی قیمتی استه، پس به کافی دیگه می‌ریم'},
     {id:'bl18_q4', q:'خوشو یک چیز را انتخاب کد. تو چه می‌گی؟', qtr:'khoshoo yak chiz ra entikhab kad. tu che mugi?', nl:'Je schoonmoeder heeft iets gekozen. Zeg beleefd dat je het met haar eens bent', expect:['استه'], ex:'bale, daqiqan! in fekr-e kheili aali asta!', exhz:'بلی، دقیقاً! این فکر خیلی عالی استه!'}
+  ],
+  bl19:[
+    {id:'bl19_q0', q:'وقتی سردرد داری، دَ دواخانه چه می‌پرسی؟', qtr:'waqti sar-dard dari, da dawa-khana che mi-pursi?', nl:'Wat vraag je bij de apotheek als je hoofdpijn hebt?', expect:['دارید'], ex:'bebakhshed, baraye sar-dard che dawa dared?', exhz:'ببخشید، برای سردرد چه دوا دارید؟'},
+    {id:'bl19_q1', q:'این قرص را چطور باید بخورم؟', qtr:'in ghors ra chetor bayad bukhurum?', nl:'Leg uit hoe je deze pil neemt (twee keer per dag, na het eten)', expect:['بخورید'], ex:'shuma bayad in ghors ra do bar da rooz bad az ghaza bukhured', exhz:'شما باید این قرص را دو بار دَ روز بعد از غذا بخورید'},
+    {id:'bl19_q2', q:'… اینکه قرص را خوردی، آب گرم بنوش', qtr:'… in-ki ghors ra khurdi, aab-e garm benosh', nl:'Vul in: bad az of pesh az?', expect:['خوردی'], ex:'bad az in-ki ghors ra khurdi, aab-e garm benosh', exhz:'بعد از اینکه قرص را خوردی، آب گرم بنوش'},
+    {id:'bl19_q3', q:'… اینکه غذا بخوری، این شربت را بنوش', qtr:'… in-ki ghaza bukhuri, in sharbat ra benosh', nl:'Vul in: bad az of pesh az?', expect:['بخوری'], ex:'pesh az in-ki ghaza bukhuri, in sharbat ra benosh', exhz:'پیش از اینکه غذا بخوری، این شربت را بنوش'},
+    {id:'bl19_q4', q:'یک نصیحت با وگرنه بده', qtr:'yak nasihat ba wagarna bedi', nl:'Geef een advies met wagarna (anders)', expect:['می\u200cشی'], ex:'bayad dawa bukhuri, wagarna bimar-tar mi-shi', exhz:'باید دوا بخوری، وگرنه بیمارتر می‌شی'},
+    {id:'bl19_q5', q:'برای رهنمایی تشکر کو', qtr:'baraye rahnamayi tashakkur ku', nl:'Bedank iemand beleefd voor het advies', expect:['تشکر'], ex:'tashakkur kheili ziad az rahnamayi-ye shuma!', exhz:'تشکر خیلی زیاد از رهنمایی شما!'}
   ]
 };

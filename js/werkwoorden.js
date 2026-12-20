@@ -183,6 +183,7 @@ const WW_RAW=[
   {id:'ww_darawardan',nl:'uittrekken',say:'ik heb het uitgetrokken',hz:'در آوردم',tr:'dar awardum',fam:'uittrekken'},
   {id:'ww_pichidan',nl:'afslaan (links/rechts)',say:'wij slaan af',hz:'می‌پیچیم',tr:'mi-pichem',fam:'afslaan'},
   {id:'ww_shishtan',nl:'zitten',say:'wij zitten',hz:'می‌شینیم',tr:'mi-shinem',fam:'zitten'},
+  {id:'ww_giriftan',nl:'halen / nemen',say:'ik haal (een recept)',hz:'می‌گیرم',tr:'mi-girum',fam:'nemen'},
   {id:'ww_yad',nl:'vergeten',say:'ik ben het vergeten',hz:'یاد من رفته',tr:'yad-e ma rafta',fam:''},
   // opdrachten (gebiedende wijs)
   {id:'ww_neshined',nl:'gaan zitten',say:'ga zitten! (beleefd)',hz:'بشینید',tr:'beshined',fam:'',g:'imp'},
